@@ -11,8 +11,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
 
+  // Lawgistics clerkship reminders go to their own Audience so they don't
+  // land in the N1AMH AI newsletter.
+  const list = body?.list === "lawgistics" ? "lawgistics" : "newsletter";
+
   const apiKey = process.env.RESEND_API_KEY;
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  const audienceId =
+    list === "lawgistics"
+      ? process.env.RESEND_LAWGISTICS_AUDIENCE_ID
+      : process.env.RESEND_AUDIENCE_ID;
 
   if (!apiKey || !audienceId) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
