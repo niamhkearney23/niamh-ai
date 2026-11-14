@@ -17,12 +17,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const lawgisticsRoute = {
-    url: `${site.url}/lawgistics`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  };
-
-  return [home, lawgisticsRoute, ...guideRoutes];
+  return [home, ...guideRoutes];
 }

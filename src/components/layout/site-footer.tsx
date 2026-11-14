@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { socials, site } from "@/lib/site";
 
@@ -10,12 +9,6 @@ export function SiteFooter() {
       <div className="mx-auto max-w-5xl">
         <Wordmark size="footer" />
         <p className="mt-3 text-sm text-[var(--color-muted)]">{site.tagline}</p>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">
-          Law student?{" "}
-          <Link href="/lawgistics" className="underline-grow text-[var(--color-ink)]">
-            Lawgistics Australia
-          </Link>
-        </p>
 
         <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-8">
           {socials.map((s) => (
