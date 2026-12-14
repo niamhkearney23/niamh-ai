@@ -1,12 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import type { Guide } from "@/lib/guides";
 import { ToolBadge } from "@/components/ui/tool-badge";
+import { useTilt } from "@/components/ui/use-tilt";
 
 export function GuideCard({ guide }: { guide: Guide; index: number }) {
+  const tilt = useTilt<HTMLAnchorElement>();
+
   return (
     <Link
       href={`/guides/${guide.slug}`}
-      className="group flex flex-col justify-between rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-6 transition-shadow hover:shadow-md"
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      style={tilt.style}
+      className="group flex flex-col justify-between rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-6 transition-shadow [transform-style:preserve-3d] will-change-transform hover:shadow-md"
     >
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">
@@ -23,7 +31,7 @@ export function GuideCard({ guide }: { guide: Guide; index: number }) {
           <ToolBadge tool={guide.time} />
         </div>
         <span className="text-sm font-medium text-[var(--color-accent)] group-hover:underline">
-          Read guide →
+          Read guide <span className="link-arrow">→</span>
         </span>
       </div>
     </Link>

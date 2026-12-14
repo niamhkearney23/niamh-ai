@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Analytics } from "@vercel/analytics/next";
+import { ToastProvider } from "@/components/ui/toast";
 import { site } from "@/lib/site";
 
 const inter = Inter({
@@ -42,9 +43,11 @@ export default function RootLayout({
     // --font-mono from them on :root, which can't see variables set on <body>.
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased">
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <ToastProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </ToastProvider>
         <Analytics />
       </body>
     </html>

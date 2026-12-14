@@ -24,7 +24,7 @@ export function WorkWithMe() {
             rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
           >
-            Hire me on Fiverr →
+            Hire me on Fiverr <span className="link-arrow">→</span>
           </a>
         </div>
 

@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import type { Demo } from "@/lib/demos";
+import { useTilt } from "@/components/ui/use-tilt";
 
 export function DemoCard({ demo }: { demo: Demo }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canPreview = useRef(false);
+  const tilt = useTilt<HTMLAnchorElement>(4);
 
   // The preview plays only while a mouse is over the card (or it has keyboard
   // focus), so it never runs without the visitor asking. Touch screens,
@@ -33,10 +35,15 @@ export function DemoCard({ demo }: { demo: Demo }) {
       target="_blank"
       rel="noreferrer"
       onMouseEnter={play}
-      onMouseLeave={pause}
+      onMouseLeave={() => {
+        pause();
+        tilt.onMouseLeave();
+      }}
+      onMouseMove={tilt.onMouseMove}
       onFocus={play}
       onBlur={pause}
-      className="group flex flex-col overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] transition-shadow hover:shadow-md"
+      style={tilt.style}
+      className="group flex flex-col overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] transition-shadow will-change-transform hover:shadow-md"
     >
       <div className="relative aspect-video overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
         {/* The still sits behind the video as a lazy image, rather than as the
@@ -79,7 +86,7 @@ export function DemoCard({ demo }: { demo: Demo }) {
           </p>
         </div>
         <span className="mt-6 text-sm font-medium text-[var(--color-accent)] group-hover:underline">
-          Try it live →
+          Try it live <span className="link-arrow">→</span>
         </span>
       </div>
     </a>

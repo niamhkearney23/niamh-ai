@@ -1,14 +1,17 @@
 import { stack } from "@/lib/stack";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Reveal } from "@/components/ui/reveal";
 
 function Stars({ rating }: { rating: number | null }) {
   if (rating === null)
     return <span className="text-xs font-medium text-[var(--color-muted)]">N/A</span>;
   return (
-    <span aria-hidden className="text-[var(--color-accent)]">
-      {"★".repeat(rating)}
-      <span className="text-[var(--color-border)]">{"★".repeat(5 - rating)}</span>
-    </span>
+    <Reveal variant="pop" className="inline-block">
+      <span aria-hidden className="text-[var(--color-accent)]">
+        {"★".repeat(rating)}
+        <span className="text-[var(--color-border)]">{"★".repeat(5 - rating)}</span>
+      </span>
+    </Reveal>
   );
 }
 
