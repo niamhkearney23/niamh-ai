@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SwapText } from "@/components/ui/swap-text";
 import { useToast } from "@/components/ui/toast";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -65,7 +64,11 @@ export function NewsletterSignup() {
               onSubmit={handleSubmit}
               className={`mt-8 flex flex-col gap-5 ${status === "error" ? "shake" : ""}`}
             >
-              <div className="relative">
+              {/* A chat composer: prompt mark, the field, then send. */}
+              <div className="flex items-center gap-2 rounded-[1.6rem] border-2 border-paper py-2 pl-5 pr-2 focus-within:bg-paper/10">
+                <span aria-hidden className="text-2xl leading-none">
+                  ›
+                </span>
                 <label htmlFor="newsletter-email" className="sr-only">
                   Email address
                 </label>
@@ -75,31 +78,46 @@ export function NewsletterSignup() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@email.com"
+                  placeholder="Type your email…"
                   style={{
                     opacity: clearing ? 0 : 1,
                     transition: "opacity 150ms ease",
                   }}
-                  className="w-full border-b border-paper bg-transparent py-3 pr-9 text-lg text-paper outline-none placeholder:text-paper/70 focus:border-b-2"
+                  className="min-w-0 flex-1 bg-transparent py-2 text-lg text-paper outline-none placeholder:text-paper/75"
                 />
                 {email.length > 0 && (
                   <button
                     type="button"
                     onClick={clearEmail}
                     aria-label="Clear email"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 text-2xl leading-none text-paper"
+                    className="px-1 text-2xl leading-none text-paper"
                   >
                     ×
                   </button>
                 )}
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  aria-label="Send"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paper text-xl text-tomato transition-colors hover:bg-acid hover:text-ink disabled:opacity-60"
+                >
+                  ↑
+                </button>
               </div>
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="wide self-start bg-paper px-6 py-4 text-base text-tomato transition-colors hover:bg-acid hover:text-ink disabled:opacity-60"
-              >
-                <SwapText value={status === "submitting" ? "Sending…" : "Send me the good stuff"} />
-              </button>
+              <p className="wide text-sm" aria-live="polite">
+                {status === "submitting" ? (
+                  <span className="inline-flex items-center gap-3">
+                    Thinking
+                    <span className="typing-dots">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  </span>
+                ) : (
+                  "↑ Send me the good stuff"
+                )}
+              </p>
             </form>
           )}
 

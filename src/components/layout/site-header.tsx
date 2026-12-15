@@ -27,6 +27,7 @@ export function SiteHeader() {
       >
         <Link href="/" aria-label="N1AMH AI home" className="font-medium">
           N1AMH AI
+          <span aria-hidden className="caret" />
         </Link>
         {nav.map((item) => (
           <Link

@@ -7,6 +7,7 @@ import { CopyPrompt } from "@/components/ui/copy-prompt";
 import { GuideCallout } from "@/components/ui/guide-callout";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { GuideRow } from "@/components/sections/guide-row";
+import { TypeText } from "@/components/ui/type-text";
 
 export function generateStaticParams() {
   return guides.map((guide) => ({ slug: guide.slug }));
@@ -49,7 +50,7 @@ export default async function GuidePage({
           {guide.category} · Guide {String(guideIndex + 1).padStart(2, "0")}
         </p>
         <h1 className="serif mt-5 max-w-5xl" style={{ fontSize: "clamp(3rem, 7vw, 7.5rem)" }}>
-          {guide.title}
+          <TypeText text={guide.title} trigger="load" delay={150} speed={28} />
         </h1>
         <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">{guide.outcome}</p>
       </header>

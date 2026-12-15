@@ -1,11 +1,12 @@
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { TypeText } from "@/components/ui/type-text";
 
 export function WorkWithMe() {
   return (
     <section id="work-with-me" className="scroll-mt-16 bg-acid px-5 py-20 sm:px-8 md:py-28">
       <h2 className="serif md:ml-[14%]" style={{ fontSize: "clamp(3rem, 6vw, 6.5rem)" }}>
-        Work with me
+        <TypeText text="Work with me" speed={60} />
       </h2>
 
       <div className="mt-10 grid gap-8 border-t border-ink pt-10 md:ml-[14%] md:grid-cols-12 md:gap-6">

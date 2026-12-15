@@ -1,4 +1,5 @@
 import { Logotype } from "@/components/brand/logotype";
+import { TypeText } from "@/components/ui/type-text";
 
 const words = ["Prompt", "Build", "Automate"];
 
@@ -15,9 +16,14 @@ export function Hero() {
             className="serif mt-10 md:ml-auto md:mt-0 md:max-w-[58%]"
             style={{ fontSize: "clamp(2.5rem, 4.4vw, 5rem)" }}
           >
-            AI is getting weird. Let&apos;s make it useful.
+            <TypeText
+              text="AI is getting weird. Let's make it useful."
+              delay={300}
+              speed={38}
+              caret="always"
+            />
           </p>
-          <p className="mt-10 max-w-md text-justify text-sm uppercase leading-snug tracking-wide text-ink sm:text-base md:ml-auto md:mt-auto md:max-w-[min(28rem,calc(100%_-_30vh))]">
+          <p className="mt-10 max-w-md text-sm uppercase leading-snug tracking-wide text-ink sm:text-base md:ml-auto md:mt-auto md:max-w-[min(28rem,calc(100%_-_30vh))]">
             Making AI actually useful. Real prompts, real workflows, tested on real work before
             they get written up. No fluff.
           </p>
@@ -32,7 +38,7 @@ export function Hero() {
                 i === 1 ? "self-end md:self-center" : ""
               }`}
             >
-              {word}
+              <TypeText text={word} delay={500 + i * 650} speed={75} />
             </span>
           ))}
         </div>
