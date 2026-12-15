@@ -1,34 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #ffffff;
-  --color-bg-subtle: #f8f9fb;
-  --color-ink: #111827;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
+  --color-acid: #d3de27;
+  /* A shade deeper than pure tomato so white body text on it passes 4.5:1. */
+  --color-tomato: #e02b1d;
+  --color-clay: #955a3c;
+  --color-ink: #111111;
+  --color-paper: #ffffff;
 
-  --color-accent: #4f46e5;
-  --color-accent-hover: #4338ca;
-  --color-accent-soft: rgba(79, 70, 229, 0.08);
-
-  --color-green: #15803d;
-  --color-red: #b91c1c;
-
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-wide: var(--font-archivo), "Arial Black", sans-serif;
+  --font-didone: var(--font-bodoni), "Didot", serif;
 }
 
 @theme inline {
-  --color-bg: var(--color-bg);
-  --color-bg-subtle: var(--color-bg-subtle);
+  --color-acid: var(--color-acid);
+  --color-tomato: var(--color-tomato);
+  --color-clay: var(--color-clay);
   --color-ink: var(--color-ink);
-  --color-muted: var(--color-muted);
-  --color-border: var(--color-border);
-  --color-accent: var(--color-accent);
-  --color-accent-hover: var(--color-accent-hover);
-  --color-accent-soft: var(--color-accent-soft);
+  --color-paper: var(--color-paper);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
 }
 
 * {
@@ -36,24 +29,45 @@
 }
 
 html {
-  background: var(--color-bg);
+  background: var(--color-paper);
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-bg);
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  background: var(--color-acid);
+  color: var(--color-ink);
 }
 
-.font-mono {
-  font-family: var(--font-mono);
+/* Big editorial statements: condensed high-contrast serif. */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+/* Section labels: heavy, extra-wide all caps. */
+.wide {
+  font-family: var(--font-wide);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+
+/* The logotype's serif half: a heavy didone. */
+.didone {
+  font-family: var(--font-didone);
+  font-weight: 800;
+  line-height: 0.85;
 }
 
 .underline-grow {
@@ -83,7 +97,23 @@ body {
 
 a:hover .link-arrow,
 button:hover .link-arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
+}
+
+/* Square bullets, like a printed brief. */
+.square-list > li {
+  position: relative;
+  padding-left: 1.1em;
+}
+
+.square-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.36em;
+  height: 0.36em;
+  background: currentColor;
 }
 
 @keyframes shimmer-sweep {
@@ -96,12 +126,7 @@ button:hover .link-arrow {
 }
 
 .skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--color-bg-subtle) 25%,
-    #eef0f4 37%,
-    var(--color-bg-subtle) 63%
-  );
+  background: linear-gradient(90deg, #efefec 25%, #f8f8f5 37%, #efefec 63%);
   background-size: 400% 100%;
   animation: shimmer-sweep 1.6s ease-in-out infinite;
 }
@@ -160,10 +185,10 @@ button:hover .link-arrow {
   animation: toast-out 180ms ease-in forwards;
 }
 
-@keyframes fade-in-card {
+@keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -171,8 +196,8 @@ button:hover .link-arrow {
   }
 }
 
-.fade-in-card {
-  animation: fade-in-card 400ms ease-out both;
+.fade-in-up {
+  animation: fade-in-up 450ms ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

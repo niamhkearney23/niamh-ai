@@ -1,29 +1,54 @@
+import { Logotype } from "@/components/brand/logotype";
+
+const words = ["Prompt", "Build", "Automate"];
+
 export function Hero() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-2xl">
-        <p className="text-sm font-medium text-[var(--color-muted)]">Hey, it&apos;s Niamh —</p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-          Let&apos;s make AI actually useful.
-        </h1>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-[var(--color-muted)]">
-          Real prompts, real workflows, no fluff. I spend an unreasonable amount of time testing
-          AI so you don&apos;t have to.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#guides"
-            className="inline-flex items-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+    <section className="relative overflow-hidden">
+      <div className="grid min-h-[100svh] md:grid-cols-2">
+        {/* Lime half. On phones the logotype sits here horizontally. */}
+        <div className="order-1 flex flex-col justify-between bg-acid px-5 pb-8 pt-24 sm:px-8 md:order-2 md:pb-12 md:pt-24">
+          <h1 className="text-tomato md:sr-only">
+            <Logotype className="text-[23vw]" />
+          </h1>
+          <p
+            className="serif mt-10 md:ml-auto md:mt-0 md:max-w-[58%]"
+            style={{ fontSize: "clamp(2.5rem, 4.4vw, 5rem)" }}
           >
-            Browse the guides
-          </a>
-          <a
-            href="#work-with-me"
-            className="inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]/30 hover:bg-[var(--color-bg-subtle)]"
-          >
-            Work with me
-          </a>
+            AI is getting weird. Let&apos;s make it useful.
+          </p>
+          <p className="mt-10 max-w-md text-justify text-sm uppercase leading-snug tracking-wide text-ink sm:text-base md:ml-auto md:mt-auto md:max-w-[min(28rem,calc(100%_-_30vh))]">
+            Making AI actually useful. Real prompts, real workflows, tested on real work before
+            they get written up. No fluff.
+          </p>
         </div>
+
+        {/* Clay half: the stacked words, spaced top / middle / bottom. */}
+        <div className="order-2 flex min-h-[70svh] flex-col justify-between bg-clay px-5 py-10 sm:px-8 md:order-1 md:min-h-0 md:py-24 md:pr-[12vh]">
+          {words.map((word, i) => (
+            <span
+              key={word}
+              className={`wide text-[11vw] text-acid md:text-[4.4vw] ${
+                i === 1 ? "self-end md:self-center" : ""
+              }`}
+            >
+              {word}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: the logotype runs bottom-to-top, biting into the clay half. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 hidden text-tomato md:block"
+        style={{
+          left: "calc(50% + 10vh)",
+          transform: "translate(-50%, -50%) rotate(-90deg)",
+          fontSize: "clamp(6rem, 21vh, 19rem)",
+        }}
+      >
+        <Logotype />
       </div>
     </section>
   );

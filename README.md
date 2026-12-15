@@ -1,7 +1,11 @@
 # N1AMH AI
 
-One-page editorial site for N1AMH AI — practical AI guides, cream/
-near-black/charcoal with one signal-orange accent.
+One-page editorial site for N1AMH AI — practical AI guides. Colour-block
+sections in acid lime, tomato red, clay brown and white; a condensed serif
+(Instrument Serif) for statements, extra-wide all-caps (Archivo at 125%
+width) for labels, and a heavy didone (Bodoni Moda) in the logotype. The
+fixed nav uses `mix-blend-difference`, so it changes colour over each
+section on its own.
 
 ## Stack
 
@@ -13,8 +17,8 @@ near-black/charcoal with one signal-orange accent.
 
 ## Structure
 
-- `src/app/page.tsx` — the whole homepage: hero, guides, AI stack,
-  about, newsletter
+- `src/app/page.tsx` — the whole homepage: hero, intro, about, guides,
+  statement band, work with me, concept demos, AI stack, newsletter
 - `src/app/guides/[slug]/page.tsx` — individual guide pages (each a
   mini playbook: metadata, prompt blocks, callouts)
 - `src/lib/guides.ts` — all guide content; add an object to the
@@ -22,17 +26,17 @@ near-black/charcoal with one signal-orange accent.
   text/prompt/callout)
 - `src/lib/stack.ts` — content for the "things I'm actually using" section
 - `src/components/` — layout (header/footer), sections, and shared UI
-  (copy-prompt, guide cards, callouts, etc.)
-- `src/lib/demos.ts` — the concept demos shown under "Work with me"
+  (copy-prompt, guide rows, callouts, toast, etc.)
+- `src/lib/demos.ts` — the concept demos shown in the cover-flow
 - `public/demos/` — those demos as working static pages, plus their
   preview clips (`public/demos/previews/`)
 
 ## Concept demos
 
 Three small working demos (a law firm dashboard, a follow-up
-automation and a booking website) sit under "Work with me", each with
-a short silent preview that plays on hover, or while on screen on
-phones. They're concept demos with invented businesses and data, not
+automation and a booking website) sit in a 3D cover-flow after "Work
+with me". The front one plays a short silent preview while the section
+is on screen (not under reduced motion or data saver). They're concept demos with invented businesses and data, not
 client work; every page says so and is marked `noindex`.
 
 The pages are copied from `demos/` in

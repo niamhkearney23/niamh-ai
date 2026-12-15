@@ -2,57 +2,47 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Wordmark } from "@/components/brand/wordmark";
+import { nav } from "@/lib/site";
 
-const links = [
-  { href: "/#guides", label: "Guides" },
-  { href: "/#work-with-me", label: "Work" },
-  { href: "/#about", label: "About" },
-];
-
+// White text with mix-blend-difference, so the nav reads black on white,
+// blue-violet on lime and cyan on red without any per-section logic.
 export function SiteHeader() {
-  const navRef = useRef<HTMLElement>(null);
-  const [pill, setPill] = useState({ left: 0, width: 0, opacity: 0 });
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState({ left: 0, width: 0, opacity: 0 });
 
   function handleEnter(e: React.MouseEvent<HTMLAnchorElement>) {
-    const nav = navRef.current;
-    if (!nav) return;
-    const navRect = nav.getBoundingClientRect();
+    const row = rowRef.current;
+    if (!row) return;
+    const rowRect = row.getBoundingClientRect();
     const rect = e.currentTarget.getBoundingClientRect();
-    setPill({ left: rect.left - navRect.left - 10, width: rect.width + 20, opacity: 1 });
-  }
-
-  function handleLeave() {
-    setPill((p) => ({ ...p, opacity: 0 }));
+    setBar({ left: rect.left - rowRect.left, width: rect.width, opacity: 1 });
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
-        <Link href="/" aria-label="N1AMH AI home">
-          <Wordmark />
+    <header className="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
+      <div
+        ref={rowRef}
+        onMouseLeave={() => setBar((b) => ({ ...b, opacity: 0 }))}
+        className="relative grid grid-cols-4 items-baseline px-5 py-5 text-sm sm:px-8 sm:text-base"
+      >
+        <Link href="/" aria-label="N1AMH AI home" className="font-medium">
+          N1AMH AI
         </Link>
-        <nav
-          ref={navRef}
-          onMouseLeave={handleLeave}
-          className="relative flex items-center gap-6"
-        >
-          <span
-            aria-hidden
-            className="absolute top-1/2 h-8 -translate-y-1/2 rounded-full bg-[var(--color-bg-subtle)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            style={{ left: pill.left, width: pill.width, opacity: pill.opacity }}
-          />
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onMouseEnter={handleEnter}
-              className="relative text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)]"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        {nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onMouseEnter={handleEnter}
+            className="justify-self-start"
+          >
+            {item.label}
+          </Link>
+        ))}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-4 h-px bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{ left: bar.left, width: bar.width, opacity: bar.opacity }}
+        />
       </div>
     </header>
   );

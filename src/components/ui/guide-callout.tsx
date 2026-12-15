@@ -1,12 +1,12 @@
 import type { CalloutKind } from "@/lib/guides";
 
 const kindMeta: Record<CalloutKind, { label: string; color: string }> = {
-  why: { label: "Why this works", color: "var(--color-accent)" },
-  do: { label: "Do this", color: "var(--color-green)" },
-  dont: { label: "Don't do this", color: "var(--color-red)" },
-  note: { label: "Niamh's note", color: "var(--color-accent)" },
-  warning: { label: "Watch out", color: "var(--color-red)" },
-  "try-next": { label: "Try this next", color: "var(--color-accent)" },
+  why: { label: "Why this works", color: "text-clay" },
+  do: { label: "Do this", color: "text-ink" },
+  dont: { label: "Don't do this", color: "text-tomato" },
+  note: { label: "Niamh's note", color: "text-clay" },
+  warning: { label: "Watch out", color: "text-tomato" },
+  "try-next": { label: "Try this next", color: "text-ink" },
 };
 
 export function GuideCallout({
@@ -20,14 +20,9 @@ export function GuideCallout({
 }) {
   const meta = kindMeta[kind];
   return (
-    <div
-      style={{ borderLeftColor: meta.color }}
-      className="rounded-r-lg border-y border-r border-[var(--color-border)] border-l-2 bg-[var(--color-bg-subtle)] px-5 py-4"
-    >
-      <p style={{ color: meta.color }} className="text-sm font-semibold">
-        {heading ?? meta.label}
-      </p>
-      <p className="mt-2 text-base leading-relaxed text-[var(--color-ink)]/85">{body}</p>
+    <div className="border-t border-ink pt-4">
+      <p className={`wide text-sm ${meta.color}`}>{heading ?? meta.label}</p>
+      <p className="mt-3 text-lg leading-relaxed">{body}</p>
     </div>
   );
 }

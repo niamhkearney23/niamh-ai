@@ -46,65 +46,70 @@ export function NewsletterSignup() {
   }
 
   return (
-    <div className="mx-auto max-w-xl text-center">
-      <p className="text-2xl font-bold tracking-tight sm:text-3xl">I test a stupid amount of AI.</p>
-      <p className="mt-3 text-base text-[var(--color-muted)]">
-        Once a week I&apos;ll send you the stuff that was actually worth keeping.
-      </p>
+    <section className="bg-tomato px-5 py-20 text-paper sm:px-8 md:py-28">
+      <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+        <h2 className="serif md:col-span-6" style={{ fontSize: "clamp(2.75rem, 5vw, 5.5rem)" }}>
+          I test a stupid amount of AI.
+        </h2>
 
-      {status === "success" ? (
-        <p className="mt-6 text-sm font-semibold text-[var(--color-accent)]">
-          You&apos;re officially in my AI rabbit hole.
-        </p>
-      ) : (
-        <form
-          key={shakeKey}
-          onSubmit={handleSubmit}
-          className={`mt-6 flex flex-col gap-3 sm:flex-row ${status === "error" ? "shake" : ""}`}
-        >
-          <div className="relative flex-1">
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@email.com"
-              style={{
-                opacity: clearing ? 0 : 1,
-                transition: "opacity 150ms ease",
-              }}
-              className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 pr-9 text-sm outline-none focus:border-[var(--color-accent)]"
-            />
-            {email.length > 0 && (
+        <div className="md:col-span-5 md:col-start-8 md:pt-4">
+          <p className="text-lg leading-relaxed">
+            Once a week I&apos;ll send you the stuff that was actually worth keeping.
+          </p>
+
+          {status === "success" ? (
+            <p className="wide mt-8 text-xl text-acid">You&apos;re officially in my AI rabbit hole.</p>
+          ) : (
+            <form
+              key={shakeKey}
+              onSubmit={handleSubmit}
+              className={`mt-8 flex flex-col gap-5 ${status === "error" ? "shake" : ""}`}
+            >
+              <div className="relative">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@email.com"
+                  style={{
+                    opacity: clearing ? 0 : 1,
+                    transition: "opacity 150ms ease",
+                  }}
+                  className="w-full border-b border-paper bg-transparent py-3 pr-9 text-lg text-paper outline-none placeholder:text-paper/70 focus:border-b-2"
+                />
+                {email.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearEmail}
+                    aria-label="Clear email"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 text-2xl leading-none text-paper"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
               <button
-                type="button"
-                onClick={clearEmail}
-                aria-label="Clear email"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                type="submit"
+                disabled={status === "submitting"}
+                className="wide self-start bg-paper px-6 py-4 text-base text-tomato transition-colors hover:bg-acid hover:text-ink disabled:opacity-60"
               >
-                ×
+                <SwapText value={status === "submitting" ? "Sending…" : "Send me the good stuff"} />
               </button>
-            )}
-          </div>
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-60"
-          >
-            <SwapText value={status === "submitting" ? "Sending…" : "Send me the good stuff"} />
-          </button>
-        </form>
-      )}
+            </form>
+          )}
 
-      {status === "error" && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">
-          Couldn&apos;t save that just now — mind trying again in a bit?
-        </p>
-      )}
+          {status === "error" && (
+            <p className="mt-4 text-sm">Couldn&apos;t save that just now — mind trying again in a bit?</p>
+          )}
 
-      <p className="mt-4 text-xs text-[var(--color-muted)]">
-        No daily &quot;AI NEWS 🚨&quot;. Promise.
-      </p>
-    </div>
+          <p className="mt-6 text-sm">No daily &quot;AI NEWS 🚨&quot;. Promise.</p>
+        </div>
+      </div>
+    </section>
   );
 }

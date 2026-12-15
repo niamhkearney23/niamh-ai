@@ -1,21 +1,25 @@
 import { Hero } from "@/components/sections/hero";
-import { GuidesSection } from "@/components/sections/guides-section";
-import { WorkWithMe } from "@/components/sections/work-with-me";
-import { AIStack } from "@/components/sections/ai-stack";
+import { Intro } from "@/components/sections/intro";
 import { About } from "@/components/sections/about";
+import { GuidesSection } from "@/components/sections/guides-section";
+import { Statement } from "@/components/sections/statement";
+import { WorkWithMe } from "@/components/sections/work-with-me";
+import { Demos } from "@/components/sections/demos";
+import { AIStack } from "@/components/sections/ai-stack";
 import { NewsletterSignup } from "@/components/sections/newsletter-signup";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <GuidesSection />
-      <WorkWithMe />
-      <AIStack />
+      <Intro />
       <About />
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <NewsletterSignup />
-      </section>
+      <GuidesSection />
+      <Statement />
+      <WorkWithMe />
+      <Demos />
+      <AIStack />
+      <NewsletterSignup />
     </>
   );
 }

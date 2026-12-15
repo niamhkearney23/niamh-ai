@@ -19,19 +19,19 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ffffff",
-          padding: "80px",
+          background: "#d3de27",
+          padding: "64px",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#4f46e5" }}>
-          N1AMH AI{guide ? ` · ${guide.category}` : ""}
+        <div style={{ display: "flex", fontSize: 30, fontWeight: 900, color: "#e02b1d", letterSpacing: 2 }}>
+          {guide ? `N1AMH AI · ${guide.category}` : "N1AMH AI"}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 58, fontWeight: 700, color: "#111827", lineHeight: 1.15 }}>
+          <div style={{ display: "flex", fontSize: 72, color: "#111111", lineHeight: 1.05 }}>
             {title}
           </div>
           {outcome && (
-            <div style={{ display: "flex", marginTop: 18, fontSize: 30, color: "#6b7280" }}>
+            <div style={{ display: "flex", marginTop: 22, fontSize: 32, color: "#111111" }}>
               {outcome}
             </div>
           )}

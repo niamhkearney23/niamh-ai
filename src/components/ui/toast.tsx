@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto rounded-md bg-[var(--color-ink)] px-4 py-2.5 text-sm font-medium text-white shadow-lg ${
+            className={`pointer-events-auto bg-ink px-5 py-3 text-sm font-medium text-acid shadow-lg ${
               leaving.has(toast.id) ? "toast-out" : "toast-in"
             }`}
           >

@@ -17,9 +17,9 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div className="sticky top-[65px] z-30 hidden h-1 w-full bg-[var(--color-border)] sm:block">
+    <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1">
       <div
-        className="h-full bg-[var(--color-accent)] transition-[width] duration-100"
+        className="h-full bg-tomato transition-[width] duration-100"
         style={{ width: `${progress * 100}%` }}
       />
     </div>
