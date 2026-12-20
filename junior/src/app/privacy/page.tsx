@@ -78,7 +78,7 @@ export default function PrivacyPage() {
         <section>
           <h2>Who processes it</h2>
           <ul>
-            <li>Supabase, which hosts our database, sign-in and file storage, in [region].</li>
+            <li>Supabase, which hosts our database, sign-in and file storage, in Singapore.</li>
             <li>Anthropic, whose Claude models write the drafts.</li>
             <li>OpenAI, which transcribes voice notes, if you upload one.</li>
             <li>Resend, which delivers newsletters and records deliveries, opens and clicks.</li>
