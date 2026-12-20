@@ -139,9 +139,14 @@ describe("draftSample", () => {
   const sample = {
     brief_title: "Probation does not mean no protection",
     linkedin: { body: "Post.\n\nThis is general information only and not legal advice.", checks },
+    newsletter: {
+      subject: "Probation is a process",
+      body: "Letter.\n\nThis is general information only and not legal advice.",
+      checks,
+    },
   };
 
-  it("asks for one LinkedIn post only, with the same rules as the full set", async () => {
+  it("asks for a LinkedIn post and a newsletter, with the same rules as the full set", async () => {
     reply = { text: JSON.stringify(sample) };
     const { draftSample } = await import("./sample");
     const { SYSTEM_PROMPT } = await import("./prompt");
@@ -153,18 +158,24 @@ describe("draftSample", () => {
     expect(result.draft.checks.slice(0, 4).map((c) => c.key)).toEqual(["junior:0", "junior:1", "junior:2", "junior:3"]);
     expect(result.draft.checks.length).toBeGreaterThan(4);
     expect(result.draftedWith).toBe("claude-opus-5-5");
+    expect(result.draft.newsletter?.subject).toBe(sample.newsletter.subject);
+    expect(result.draft.newsletter?.body).toContain("Letter.");
+    expect(result.draft.newsletter?.checks.slice(0, 4).map((c) => c.key)).toEqual(["junior:0", "junior:1", "junior:2", "junior:3"]);
+    expect(result.draft.newsletter?.checks.some((c) => c.key === "rule:fit")).toBe(true);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the captured JSON body
     const body = lastRequest!.body as Record<string, any>;
     expect(body.output_config.format.schema.properties).toHaveProperty("linkedin");
+    expect(body.output_config.format.schema.properties).toHaveProperty("newsletter");
     expect(body.output_config.format.schema.properties).not.toHaveProperty("instagram");
-    expect(body.max_tokens).toBe(8000);
-    expect(body.system[0].text).toContain("one draft, a LinkedIn post");
+    expect(body.output_config.format.schema.properties).not.toHaveProperty("facebook");
+    expect(body.max_tokens).toBe(12000);
+    expect(body.system[0].text).toContain("two drafts, a LinkedIn post and a newsletter piece");
     expect(body.system[0].text).not.toContain("Instagram carousel");
     expect(body.system[0].text).not.toBe(SYSTEM_PROMPT);
     expect(body.system[1].text).toContain("Singapore");
     expect(body.system[1].text).toContain("No samples given");
-    expect(body.messages[0].content).toContain("Write the LinkedIn post from this source.");
+    expect(body.messages[0].content).toContain("Write the LinkedIn post and the newsletter piece from this source.");
   });
 
   it("carries the facts, style and publicity rules word for word", async () => {
@@ -174,6 +185,7 @@ describe("draftSample", () => {
       expect(SAMPLE_SYSTEM_PROMPT).toContain(block);
     }
     expect(SAMPLE_SYSTEM_PROMPT).toContain("LinkedIn post: 150 to 250 words");
+    expect(SAMPLE_SYSTEM_PROMPT).toContain("Newsletter piece: a subject line of at most 60 characters");
     expect(SAMPLE_SYSTEM_PROMPT).toContain("This is general information only and not legal advice.");
   });
 

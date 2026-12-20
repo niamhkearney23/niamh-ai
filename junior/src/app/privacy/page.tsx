@@ -70,7 +70,7 @@ export default function PrivacyPage() {
             If you try Junior without an account, we use your email address to send you a link, and the text you paste to write
             one draft. Before anything is stored or sent to Claude, Junior removes identity numbers, phone numbers, email
             addresses and likely names from that text. We delete the text as soon as the draft is written, and keep the draft
-            for 30 days. We keep your email address for 90 days to make sure each person gets one free draft, and for longer
+            for 30 days. We keep your email address for 90 days to make sure each person gets one free sample, and for longer
             only if you tick the box to hear from us about Junior, which you can withdraw at any time. A sample draft is
             emailed to you, so it also passes through our email provider.
           </p>

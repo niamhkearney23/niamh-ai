@@ -23,8 +23,8 @@ export function TryForm() {
   if (state.done === "check_email") {
     return (
       <Notice tone="accent">
-        Check your email. We have sent a link. Open it and press the button to get your draft. If this address has already
-        had its free draft, the email says so.
+        Check your email. We have sent a link. Open it and press the button to get your drafts. If this address has already
+        had its free drafts, the email says so.
       </Notice>
     );
   }
@@ -36,7 +36,7 @@ export function TryForm() {
           Website <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <Field label="Email" htmlFor="email" hint="Your draft is sent here, and the link must be opened from this inbox.">
+      <Field label="Email" htmlFor="email" hint="Your drafts are sent here, and the link must be opened from this inbox.">
         <input id="email" name="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
       </Field>
       <fieldset className="space-y-1.5">
@@ -61,7 +61,7 @@ export function TryForm() {
       <label className="flex items-start gap-3 text-[15px] text-ink">
         <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--ink)]" />
         <span>
-          Junior may use this text to write my draft and email it to me. I will not paste anything I am not allowed to share.
+          Junior may use this text to write my drafts and email them to me. I will not paste anything I am not allowed to share.
         </span>
       </label>
       <label className="flex items-start gap-3 text-[15px] text-ink-2">
@@ -70,7 +70,7 @@ export function TryForm() {
       </label>
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}
       <Button type="submit" disabled={pending} className="w-full">
-        {pending ? "Sending" : "Email me my free draft"}
+        {pending ? "Sending" : "Email me my free drafts"}
       </Button>
     </form>
   );

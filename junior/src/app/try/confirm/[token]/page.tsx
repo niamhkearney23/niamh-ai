@@ -8,7 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { Refresher } from "./refresher";
 import { StartForm } from "./start-form";
 
-export const metadata: Metadata = { title: "Your free draft" };
+export const metadata: Metadata = { title: "Your free drafts" };
 // Writing the draft happens inside the button's request and can take a minute.
 export const maxDuration = 300;
 
@@ -29,7 +29,7 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
       <main className={shell}>
         <Mascot size={56} />
         <h1 className="font-serif text-4xl text-ink">This link has expired</h1>
-        <p className="text-[15px] text-ink-2">Free drafts are kept for 30 days. You can ask for a new one from the sample page.</p>
+        <p className="text-[15px] text-ink-2">Free drafts are kept for 30 days. You can ask again from the sample page.</p>
         <ButtonLink href="/try" variant="secondary">
           Back to the sample page
         </ButtonLink>
@@ -59,7 +59,7 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
       <main className={shell}>
         <Mascot mood="thinking" size={56} />
         <h1 className="font-serif text-4xl text-ink">Junior is writing</h1>
-        <p className="text-[15px] text-ink-2">This page updates by itself. It takes up to a minute, and the draft is also emailed to you.</p>
+        <p className="text-[15px] text-ink-2">This page updates by itself. It takes up to a minute, and the drafts are also emailed to you.</p>
         <Refresher />
       </main>
     );
@@ -87,17 +87,19 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
       <p className="text-[15px] text-ink-2">
         Junior has your text ({chars.toLocaleString("en-GB")} characters
         {row.redactions ? `, with ${row.redactions} personal detail${row.redactions === 1 ? "" : "s"} removed` : ""}). Press the button and it
-        writes one LinkedIn post from it. This takes up to a minute.
+        writes a LinkedIn post and a client newsletter from it. This takes up to a minute.
       </p>
-      <StartForm token={token} label={status === "failed" ? "Try again" : "Write my draft"} />
+      <StartForm token={token} label={status === "failed" ? "Try again" : "Write my drafts"} />
     </main>
   );
 }
 
-function Result({ draft, redactions }: { draft: SampleDraft; redactions: number }) {
-  const failed = draft.checks.filter((c) => !c.pass);
-  const passed = draft.checks.filter((c) => c.pass);
-  const row = (c: SampleDraft["checks"][number]) => (
+type SampleCheck = SampleDraft["checks"][number];
+
+function Checks({ checks, id }: { checks: SampleCheck[]; id: string }) {
+  const failed = checks.filter((c) => !c.pass);
+  const passed = checks.filter((c) => c.pass);
+  const row = (c: SampleCheck) => (
     <li key={c.key} className="flex items-start justify-between gap-4 px-4 py-3">
       <div>
         <p className="text-[15px] text-ink">{c.item}</p>
@@ -106,54 +108,80 @@ function Result({ draft, redactions }: { draft: SampleDraft; redactions: number 
       <Badge tone={c.pass ? "accent" : "danger"}>{c.pass ? "Passed" : "Look closely"}</Badge>
     </li>
   );
+  return (
+    <div className="space-y-2" aria-labelledby={id}>
+      <h3 id={id} className="text-sm font-medium text-ink">
+        What Junior checked
+      </h3>
+      <Panel>
+        {failed.length ? <ul className="divide-y divide-line">{failed.map(row)}</ul> : null}
+        {passed.length ? (
+          <details className={failed.length ? "border-t border-line" : ""}>
+            <summary className="cursor-pointer px-4 py-3 text-sm text-ink-2">
+              {passed.length} check{passed.length === 1 ? "" : "s"} passed. Show them.
+            </summary>
+            <ul className="divide-y divide-line border-t border-line">{passed.map(row)}</ul>
+          </details>
+        ) : null}
+      </Panel>
+    </div>
+  );
+}
+
+function Result({ draft, redactions }: { draft: SampleDraft; redactions: number }) {
+  const letter = draft.newsletter;
+  const removed = redactions ? `, after ${redactions} personal detail${redactions === 1 ? "" : "s"} were removed` : "";
 
   return (
-    <main className="mx-auto max-w-2xl space-y-8 px-5 py-12">
+    <main className="mx-auto max-w-2xl space-y-10 px-5 py-12">
       <div className="flex items-end gap-4">
         <Mascot mood="happy" size={56} />
         <div>
-          <p className="label">Your free draft</p>
-          <h1 className="font-serif text-3xl leading-tight text-ink">{draft.title || "LinkedIn post"}</h1>
+          <p className="label">Your free drafts</p>
+          <h1 className="font-serif text-3xl leading-tight text-ink">{draft.title || "Your drafts"}</h1>
         </div>
       </div>
       <p className="text-[15px] text-ink-2">
-        One LinkedIn post, written from the text you sent
-        {redactions ? `, after ${redactions} personal detail${redactions === 1 ? "" : "s"} were removed` : ""}. We have also emailed it to you.
+        {letter ? "A LinkedIn post and a client newsletter" : "One LinkedIn post"}, written from the text you sent{removed}. We have
+        also emailed {letter ? "them" : "it"} to you.
       </p>
 
-      <section aria-label="Draft" className="space-y-3">
+      <section aria-labelledby="linkedin-heading" className="space-y-3">
+        <h2 id="linkedin-heading" className="font-serif text-2xl text-ink">
+          LinkedIn post
+        </h2>
         <Panel className="p-5">
           <p className="whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{draft.body}</p>
         </Panel>
         <CopyButton text={draft.body} label="Copy the post" />
+        <Checks checks={draft.checks} id="linkedin-checks" />
       </section>
 
-      <section aria-labelledby="checks-heading" className="space-y-3">
-        <h2 id="checks-heading" className="font-serif text-2xl text-ink">
-          What Junior checked
-        </h2>
-        <Panel>
-          {failed.length ? <ul className="divide-y divide-line">{failed.map(row)}</ul> : null}
-          {passed.length ? (
-            <details className={failed.length ? "border-t border-line" : ""}>
-              <summary className="cursor-pointer px-4 py-3 text-sm text-ink-2">
-                {passed.length} check{passed.length === 1 ? "" : "s"} passed. Show them.
-              </summary>
-              <ul className="divide-y divide-line border-t border-line">{passed.map(row)}</ul>
-            </details>
-          ) : null}
-        </Panel>
-        <p className="text-sm text-muted">
-          In Junior, anything marked &ldquo;Look closely&rdquo; has to be fixed or ticked off before you can approve a post.
-        </p>
-      </section>
+      {letter ? (
+        <section aria-labelledby="newsletter-heading" className="space-y-3">
+          <h2 id="newsletter-heading" className="font-serif text-2xl text-ink">
+            Client newsletter
+          </h2>
+          <Panel className="p-5">
+            <p className="label">Subject</p>
+            <p className="mb-4 text-[17px] font-medium text-ink">{letter.subject}</p>
+            <p className="whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{letter.body}</p>
+          </Panel>
+          <CopyButton text={`${letter.subject}\n\n${letter.body}`} label="Copy the newsletter" />
+          <Checks checks={letter.checks} id="newsletter-checks" />
+        </section>
+      ) : null}
 
-      <Notice>This is a first draft. Check every fact against your source before you use it.</Notice>
+      <p className="text-sm text-muted">
+        In Junior, anything marked &ldquo;Look closely&rdquo; has to be fixed or ticked off before you can approve a draft.
+      </p>
+
+      <Notice>These are first drafts. Check every fact against your source before you use them.</Notice>
 
       <Panel className="flex flex-col items-start gap-4 p-6">
-        <h2 className="font-serif text-2xl text-ink">Want to edit it, approve it and schedule it?</h2>
+        <h2 className="font-serif text-2xl text-ink">Want to edit, approve and schedule them?</h2>
         <p className="text-[15px] text-ink-2">
-          With an account, Junior also writes the Instagram, Facebook and newsletter versions, in your own voice, and publishes
+          With an account, Junior writes in your own voice, adds Instagram and Facebook versions, and publishes or sends only
           after you approve.
         </p>
         <ButtonLink href="/login">Sign up with this email address</ButtonLink>

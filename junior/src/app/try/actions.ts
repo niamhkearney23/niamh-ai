@@ -61,7 +61,7 @@ export async function requestSample(_prev: RequestState, formData: FormData): Pr
   const source = Source.safeParse(formData.get("source"));
   if (!source.success) return { error: source.error.issues[0]?.message ?? "Check the text and try again." };
   if (formData.get("consent") !== "on") {
-    return { error: "Tick the box to say Junior may use this text to write your draft." };
+    return { error: "Tick the box to say Junior may use this text to write your drafts." };
   }
   if (!samplesEnabled() || !resendConfigured() || !(anthropicConfigured() || demoDraftsEnabled())) {
     return { error: "Free samples are not open yet." };

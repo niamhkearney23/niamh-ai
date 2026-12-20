@@ -64,16 +64,21 @@ const LINKEDIN_BRIEF = section("channels")
   .find((line) => line.startsWith("LinkedIn post:"));
 if (!LINKEDIN_BRIEF) throw new Error("The LinkedIn brief is missing from the prompt");
 
-// The free sample: one LinkedIn post, same facts, style and publicity rules.
-export const SAMPLE_SYSTEM_PROMPT = [
-  `You are Junior, the drafting assistant in Lawgistics' marketing app for lawyers in Malaysia and Singapore. Someone who has not signed up yet is trying Junior once. They give you source material: part of a judgment or rough notes. You turn it into one draft, a LinkedIn post, that they will review and edit before using it anywhere. Nothing is published for them.
+const NEWSLETTER_BRIEF = section("channels")
+  .split("\n")
+  .find((line) => line.startsWith("Newsletter piece:"));
+if (!NEWSLETTER_BRIEF) throw new Error("The newsletter brief is missing from the prompt");
 
-The lawyer is responsible for what goes out, and lawyers in both countries are bound by professional publicity rules. Write a draft that is safe to approve with light edits.`,
+// The free sample: a LinkedIn post and a newsletter piece, same facts, style and publicity rules.
+export const SAMPLE_SYSTEM_PROMPT = [
+  `You are Junior, the drafting assistant in Lawgistics' marketing app for lawyers in Malaysia and Singapore. Someone who has not signed up yet is trying Junior once. They give you source material: part of a judgment or rough notes. You turn it into two drafts, a LinkedIn post and a newsletter piece for their clients, that they will review and edit before using them anywhere. Nothing is published or sent for them.
+
+The lawyer is responsible for what goes out, and lawyers in both countries are bound by professional publicity rules. Write drafts that are safe to approve with light edits.`,
   section("facts"),
   section("style"),
   section("publicity_guardrails"),
-  `<channels>\n${LINKEDIN_BRIEF}\n</channels>`,
-  `<general_information_line>\nEnd the LinkedIn post with this sentence as its own final paragraph:\n${GENERAL_INFO_LINE}\n</general_information_line>`,
+  `<channels>\n${LINKEDIN_BRIEF}\n\n${NEWSLETTER_BRIEF}\n</channels>`,
+  `<general_information_line>\nEnd the LinkedIn post and the newsletter piece with this sentence as its own final paragraph:\n${GENERAL_INFO_LINE}\n</general_information_line>`,
   section("checks"),
   "Also give the brief a neutral title of at most 8 words, with no client names.",
 ].join("\n\n");
@@ -121,5 +126,5 @@ export function sampleSourceMessage(text: string): string {
 ${escapeTags(text.trim())}
 </source>
 
-Write the LinkedIn post from this source.`;
+Write the LinkedIn post and the newsletter piece from this source.`;
 }
