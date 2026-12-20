@@ -1,5 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import { anthropicConfigured, demoDraftsEnabled, supabaseConfigured } from "@/lib/env";
+import { resendConfigured } from "@/lib/newsletter/resend";
 import type { createAdminClient } from "@/lib/supabase/admin";
 
 // Settings and small helpers for the free sample.
@@ -7,6 +9,17 @@ import type { createAdminClient } from "@/lib/supabase/admin";
 /** Off switch, in case the bill or the abuse gets out of hand: JUNIOR_SAMPLES=off. */
 export function samplesEnabled(): boolean {
   return (process.env.JUNIOR_SAMPLES ?? "on").toLowerCase() !== "off";
+}
+
+/** Switched on, and everything a sample needs is connected: the database, email and Claude. */
+export function samplesOpen(): boolean {
+  return (
+    samplesEnabled() &&
+    supabaseConfigured() &&
+    Boolean(process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY) &&
+    resendConfigured() &&
+    (anthropicConfigured() || demoDraftsEnabled())
+  );
 }
 
 /** How many samples Junior will write in any 24 hours, in total. */

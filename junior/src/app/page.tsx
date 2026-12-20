@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/dal";
+import { supabaseConfigured } from "@/lib/env";
 import { Landing } from "./_landing/landing";
 import "./_landing/landing.css";
 
@@ -15,6 +16,6 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   // Signed-in lawyers go straight to their work.
-  if (await getUser()) redirect("/draft");
+  if (supabaseConfigured() && (await getUser())) redirect("/draft");
   return <Landing fontClass={geist.variable} />;
 }

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { samplesOpen } from "@/lib/samples";
 import { TryForm } from "./try-form";
+
+// Reads the environment on each visit, so samples open as soon as everything is connected.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Try Junior free",
@@ -20,7 +24,13 @@ export default function TryPage() {
         Paste part of a judgment or your own notes. Junior writes a LinkedIn post and a client newsletter from it and checks
         both against the publicity rules. It is free, once per email address, and takes about a minute.
       </p>
-      <TryForm />
+      {samplesOpen() ? (
+        <TryForm />
+      ) : (
+        <p className="rounded-md border border-line bg-surface p-4 text-[15px] text-ink-2">
+          Free drafts open very soon. Please check back in a few days.
+        </p>
+      )}
       <p className="text-xs text-muted">
         Junior removes IC numbers, phone numbers, email addresses and likely names from your text, then sends it to
         Anthropic&apos;s Claude to write the drafts. We keep the drafts for 30 days and delete your text as soon as they are

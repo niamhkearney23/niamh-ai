@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
+import { supabaseConfigured, supabasePublishableKey, supabaseUrl } from "@/lib/env";
 
 // /api/cron checks its own shared secret.
 const PUBLIC_PATHS = ["/login", "/auth", "/privacy", "/api/cron", "/api/webhooks", "/api/unsubscribe", "/subscribe", "/unsubscribe", "/try", "/terms", "/landing"];
@@ -15,6 +15,16 @@ function isPublic(pathname: string) {
  * a convenience, not the security boundary.
  */
 export async function updateSession(request: NextRequest) {
+  // Before Supabase is connected nobody can sign in, so only the public pages
+  // are served and everything else goes back to the home page.
+  if (!supabaseConfigured()) {
+    if (isPublic(request.nextUrl.pathname)) return NextResponse.next({ request });
+    const home = request.nextUrl.clone();
+    home.pathname = "/";
+    home.search = "";
+    return NextResponse.redirect(home);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(supabaseUrl(), supabasePublishableKey(), {

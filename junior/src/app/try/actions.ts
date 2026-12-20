@@ -4,10 +4,10 @@ import { randomBytes } from "node:crypto";
 import { refresh } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { anthropicConfigured, demoDraftsEnabled, siteUrl } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 import { DraftError } from "@/lib/junior/draft";
 import { draftSample } from "@/lib/junior/sample";
-import { juniorFrom, resendConfigured, sendOne } from "@/lib/newsletter/resend";
+import { juniorFrom, sendOne } from "@/lib/newsletter/resend";
 import { detectPii, stripPii } from "@/lib/pii";
 import { alreadyEmail, draftEmail, linkEmail } from "@/lib/sample-email";
 import {
@@ -19,6 +19,7 @@ import {
   NEW_REQUESTS_PER_HOUR,
   SAMPLES_PER_IP_PER_HOUR,
   samplesEnabled,
+  samplesOpen,
   samplesPerDay,
   samplesToday,
 } from "@/lib/samples";
@@ -63,9 +64,7 @@ export async function requestSample(_prev: RequestState, formData: FormData): Pr
   if (formData.get("consent") !== "on") {
     return { error: "Tick the box to say Junior may use this text to write your drafts." };
   }
-  if (!samplesEnabled() || !resendConfigured() || !(anthropicConfigured() || demoDraftsEnabled())) {
-    return { error: "Free samples are not open yet." };
-  }
+  if (!samplesOpen()) return { error: "Free samples are not open yet." };
 
   const admin = createAdminClient();
   const ip = ipHash(clientIp(await headers()));

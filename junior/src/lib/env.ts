@@ -1,6 +1,14 @@
 // Central place for configuration. Server-only values are read lazily so a
 // missing key fails the feature that needs it, not the whole app.
 
+/** False until the Supabase project exists. The public pages still work without it. */
+export function supabaseConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
+  );
+}
+
 export function supabaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url) throw new Error("NEXT_PUBLIC_SUPABASE_URL is not set");
