@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
-import { Mascot } from "@/components/mascot";
+import { JuniorMark } from "@/components/junior-mark";
 import { Button, Notice, inputClass } from "@/components/ui";
 import { detectPii, PII_LABEL, stripPii, type PiiFinding } from "@/lib/pii";
 import { createClient } from "@/lib/supabase/client";
@@ -106,10 +106,10 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
 
   if (pending) {
     return (
-      <div className="flex flex-col items-center gap-6 rounded-[4px] border border-line bg-surface px-6 py-16 text-center">
-        <Mascot mood="thinking" size={96} />
+      <div className="flex flex-col items-center gap-6 rounded-2xl border border-line bg-surface px-6 py-24 text-center">
+        <JuniorMark mood="thinking" size={96} />
         <div role="status" aria-live="polite">
-          <p className="font-serif text-2xl text-ink">{THINKING[thinkingIndex]}</p>
+          <p className="font-display text-3xl text-ink">{THINKING[thinkingIndex]}</p>
           <p className="mt-2 text-sm text-muted">This usually takes under a minute. Junior only uses facts from your source.</p>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
       <input type="hidden" name="redactions" value={redactions} />
       <input type="hidden" name="pii_kept" value={kept ? "1" : "0"} />
 
-      <div role="tablist" aria-label="How to add your source" className="flex gap-1 border-b border-line">
+      <div role="tablist" aria-label="How to add your source" className="inline-flex max-w-full rounded-full bg-sunken p-1">
         {(
           [
             ["text", "Paste text"],
@@ -142,7 +142,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
               setMode(m);
               setUploadError(null);
             }}
-            className={`-mb-px border-b-2 px-3 py-2 text-[15px] ${mode === m ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+            className={`h-10 rounded-full px-4 text-[15px] font-medium whitespace-nowrap transition-colors sm:px-5 ${mode === m ? "bg-surface text-ink shadow-[0_1px_3px_rgba(18,24,21,.16)]" : "text-muted hover:text-ink"}`}
           >
             {label}
           </button>
@@ -150,12 +150,12 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
       </div>
 
       {mode !== "text" ? (
-        <div className="rounded-[4px] border border-dashed border-line-strong bg-surface px-6 py-10 text-center">
+        <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-10 text-center">
           {mode === "audio" && !audioEnabled ? (
             <p className="text-[15px] text-ink-2">Voice notes are not switched on for this workspace yet. Paste your notes instead.</p>
           ) : (
             <>
-              <p className="font-serif text-xl text-ink">
+              <p className="font-display text-xl text-ink">
                 {mode === "pdf" ? "Upload a judgment or document" : "Upload a voice note"}
               </p>
               <p className="mt-1 text-sm text-muted">
@@ -178,7 +178,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
               <label
                 htmlFor="upload"
                 aria-disabled={uploading}
-                className={`mt-5 inline-flex h-10 cursor-pointer items-center rounded-[3px] border border-ink bg-ink px-4 text-[15px] font-medium text-on-ink ${uploading ? "pointer-events-none opacity-50" : ""}`}
+                className={`mt-5 inline-flex h-11 cursor-pointer items-center rounded-full bg-primary px-6 text-[15px] font-medium text-on-primary hover:bg-primary-hover ${uploading ? "pointer-events-none opacity-50" : ""}`}
               >
                 {uploading ? (mode === "pdf" ? "Reading the PDF" : "Transcribing") : "Choose a file"}
               </label>
@@ -194,7 +194,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
             <label htmlFor="source" className="label">
               Source
             </label>
-            <span className="font-mono text-[11px] text-muted">{text.length.toLocaleString("en-GB")} characters</span>
+            <span className="tabular-nums text-xs text-muted">{text.length.toLocaleString("en-GB")} characters</span>
           </div>
           {uploadNote ? <Notice tone="accent">{uploadNote}</Notice> : null}
           <textarea
@@ -202,8 +202,8 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
             name="source"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            rows={14}
-            className={`${inputClass} resize-y font-sans leading-relaxed`}
+            rows={13}
+            className={`${inputClass} resize-y rounded-2xl px-5 py-4 leading-relaxed`}
             placeholder="Paste a judgment, your notes on a case, or a legal update. Junior will only use what is here."
           />
         </div>
@@ -214,9 +214,9 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
       {findings.length > 0 && mode === "text" ? (
         <section
           aria-labelledby="pii-heading"
-          className={`rounded-[4px] border px-5 py-4 ${blockedByPii ? "border-danger bg-danger-soft" : "border-line bg-surface"}`}
+          className={`rounded-2xl border px-5 py-4 ${blockedByPii ? "border-danger bg-danger-soft" : "border-line bg-surface"}`}
         >
-          <h2 id="pii-heading" className="font-serif text-lg text-ink">
+          <h2 id="pii-heading" className="font-display text-lg text-ink">
             {sensitive.length
               ? kept
                 ? "You chose to keep these details"
@@ -232,7 +232,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
             {findings.map((f) => (
               <li key={f.id}>
                 <label className="flex cursor-pointer items-start gap-3 text-sm">
-                  <input type="checkbox" checked={isSelected(f)} onChange={() => toggle(f)} className="mt-0.5 accent-[var(--ink)]" />
+                  <input type="checkbox" checked={isSelected(f)} onChange={() => toggle(f)} className="mt-0.5 accent-[var(--accent)]" />
                   <span>
                     <span className="label mr-2">{PII_LABEL[f.kind]}</span>
                     <span className="font-medium text-ink">{f.value}</span>
@@ -271,7 +271,7 @@ export function DraftForm({ userId, audioEnabled, demo }: { userId: string; audi
       ) : null}
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={tooShort || blockedByPii || uploading} className="min-w-40">
+        <Button type="submit" disabled={tooShort || blockedByPii || uploading} variant="go" className="min-w-40">
           Ask Junior
         </Button>
         <p className="text-sm text-muted">

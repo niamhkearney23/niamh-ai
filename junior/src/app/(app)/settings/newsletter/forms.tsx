@@ -34,7 +34,7 @@ export function NewsletterSettingsForm({
           checked={v.enabled}
           onChange={(e) => setV({ ...v, enabled: e.target.checked })}
           disabled={!available}
-          className="mt-1 accent-[var(--ink)]"
+          className="mt-1 accent-[var(--accent)]"
         />
         <span>
           Email approved newsletters to my subscribers at the time I pick
@@ -71,7 +71,7 @@ export function AddSubscribersForm() {
           value={people}
           onChange={(e) => setPeople(e.target.value)}
           rows={5}
-          className={`${inputClass} resize-y font-mono text-sm`}
+          className={`${inputClass} resize-y tabular-nums text-sm`}
           placeholder={"aminah@example.com, Aminah\nraj@example.com"}
         />
       </Field>
@@ -79,7 +79,7 @@ export function AddSubscribersForm() {
         <input id="how" name="how" value={how} onChange={(e) => setHow(e.target.value)} maxLength={300} className={inputClass} />
       </Field>
       <label className="flex items-start gap-3 text-[15px] text-ink">
-        <input type="checkbox" name="consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--ink)]" />
+        <input type="checkbox" name="consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
         <span>Everyone on this list agreed to get my newsletter, and I can show how.</span>
       </label>
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}

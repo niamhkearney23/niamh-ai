@@ -24,25 +24,25 @@ export default async function DraftPage() {
     .limit(6);
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_280px] xl:gap-16">
       <div>
-        <PageHeader eyebrow="New brief" title="What should Junior write about?">
+        <PageHeader title="What should Junior write about?">
           Paste a judgment, rough notes or a voice note. Junior drafts a LinkedIn post, an Instagram carousel, a
           Facebook post and a newsletter piece for you to review.
         </PageHeader>
         <DraftForm userId={user.id} audioEnabled={transcriptionConfigured()} demo={demoDraftsEnabled()} />
       </div>
 
-      <aside className="space-y-4 lg:pt-2">
+      <aside className="space-y-3 xl:pt-3">
         <h2 className="label">Recent briefs</h2>
         {briefs?.length ? (
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line border-t border-line">
             {briefs.map((b) => (
               <li key={b.id}>
-                <Link href={`/briefs/${b.id}`} className="block py-3 hover:bg-sunken">
-                  <p className="line-clamp-2 text-[15px] text-ink">{b.title || "Untitled brief"}</p>
+                <Link href={`/briefs/${b.id}`} className="group block py-4">
+                  <p className="line-clamp-2 text-base leading-snug font-medium text-ink group-hover:underline group-hover:underline-offset-4">{b.title || "Untitled brief"}</p>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-muted">{formatDate(b.created_at, profile.timezone)}</span>
+                    <span className="tabular-nums text-xs text-muted">{formatDate(b.created_at, profile.timezone)}</span>
                     <StatusDots posts={(b.posts ?? []) as { channel: Channel; status: PostStatus }[]} />
                   </div>
                 </Link>

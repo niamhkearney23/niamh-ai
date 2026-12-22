@@ -30,7 +30,7 @@ export function TryForm() {
   }
 
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} className="space-y-6 rounded-3xl border border-line bg-surface p-5 sm:p-8">
       <div aria-hidden="true" className="hidden">
         <label>
           Website <input name="website" tabIndex={-1} autoComplete="off" />
@@ -41,10 +41,10 @@ export function TryForm() {
       </Field>
       <fieldset className="space-y-1.5">
         <legend className="label">Where do you practise?</legend>
-        <div className="flex flex-wrap gap-4 pt-1">
+        <div className="grid grid-cols-3 gap-2 pt-1">
           {PLACES.map(([value, label]) => (
-            <label key={value} className="flex items-center gap-2 text-[15px] text-ink">
-              <input type="radio" name="jurisdiction" value={value} checked={place === value} onChange={() => setPlace(value)} className="accent-[var(--ink)]" />
+            <label key={value} className={`flex cursor-pointer items-center justify-center rounded-full border px-2 py-2 text-[15px] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${place === value ? "border-primary bg-primary text-on-primary" : "border-line-strong text-ink hover:bg-sunken"}`}>
+              <input type="radio" name="jurisdiction" value={value} checked={place === value} onChange={() => setPlace(value)} className="sr-only" />
               {label}
             </label>
           ))}
@@ -59,17 +59,17 @@ export function TryForm() {
         <textarea id="source" name="source" required rows={10} value={source} onChange={(e) => setSource(e.target.value)} className={`${inputClass} resize-y`} />
       </Field>
       <label className="flex items-start gap-3 text-[15px] text-ink">
-        <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--ink)]" />
+        <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
         <span>
           Junior may use this text to write my drafts and email them to me. I will not paste anything I am not allowed to share.
         </span>
       </label>
       <label className="flex items-start gap-3 text-[15px] text-ink-2">
-        <input type="checkbox" name="follow_up" checked={followUp} onChange={(e) => setFollowUp(e.target.checked)} className="mt-1 accent-[var(--ink)]" />
+        <input type="checkbox" name="follow_up" checked={followUp} onChange={(e) => setFollowUp(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
         <span>Optional: you may email me about Junior. I can say no at any time.</span>
       </label>
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" variant="go" disabled={pending} className="w-full">
         {pending ? "Sending" : "Email me my free drafts"}
       </Button>
     </form>

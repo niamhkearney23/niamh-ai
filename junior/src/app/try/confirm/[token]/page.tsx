@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CopyButton } from "@/components/copy-button";
-import { Mascot } from "@/components/mascot";
+import { JuniorMark } from "@/components/junior-mark";
 import { Badge, ButtonLink, Notice, Panel } from "@/components/ui";
 import type { SampleDraft } from "@/lib/junior/sample";
 import { isStaleRun } from "@/lib/samples";
@@ -27,8 +27,8 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
   if (!row) {
     return (
       <main className={shell}>
-        <Mascot size={56} />
-        <h1 className="font-serif text-4xl text-ink">This link has expired</h1>
+        <JuniorMark size={56} />
+        <h1 className="font-display text-4xl text-ink">This link has expired</h1>
         <p className="text-[15px] text-ink-2">Free drafts are kept for 30 days. You can ask again from the sample page.</p>
         <ButtonLink href="/try" variant="secondary">
           Back to the sample page
@@ -44,8 +44,8 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
     if (!draft) {
       return (
         <main className={shell}>
-          <Mascot size={56} />
-          <h1 className="font-serif text-4xl text-ink">This draft has been deleted</h1>
+          <JuniorMark size={56} />
+          <h1 className="font-display text-4xl text-ink">This draft has been deleted</h1>
           <p className="text-[15px] text-ink-2">Junior keeps free drafts for 30 days. Sign up to write and keep your own.</p>
           <ButtonLink href="/login">Sign up</ButtonLink>
         </main>
@@ -57,8 +57,8 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
   if (status === "drafting") {
     return (
       <main className={shell}>
-        <Mascot mood="thinking" size={56} />
-        <h1 className="font-serif text-4xl text-ink">Junior is writing</h1>
+        <JuniorMark mood="thinking" size={56} />
+        <h1 className="font-display text-4xl text-ink">Junior is writing</h1>
         <p className="text-[15px] text-ink-2">This page updates by itself. It takes up to a minute, and the drafts are also emailed to you.</p>
         <Refresher />
       </main>
@@ -68,8 +68,8 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
   if (status === "failed" && row.attempts >= 3) {
     return (
       <main className={shell}>
-        <Mascot size={56} />
-        <h1 className="font-serif text-4xl text-ink">Junior could not write this one</h1>
+        <JuniorMark size={56} />
+        <h1 className="font-display text-4xl text-ink">Junior could not write this one</h1>
         <p className="text-[15px] text-ink-2">{row.error || "Something went wrong."} It has been tried three times. Send a shorter extract from the sample page.</p>
         <ButtonLink href="/try" variant="secondary">
           Back to the sample page
@@ -81,8 +81,8 @@ export default async function SamplePage({ params }: PageProps<"/try/confirm/[to
   const chars = row.source_text?.length ?? 0;
   return (
     <main className={shell}>
-      <Mascot size={56} />
-      <h1 className="font-serif text-4xl text-ink">{status === "failed" ? "That did not work" : "Ready when you are"}</h1>
+      <JuniorMark size={56} />
+      <h1 className="font-display text-4xl text-ink">{status === "failed" ? "That did not work" : "Ready when you are"}</h1>
       {status === "failed" && row.error ? <Notice tone="danger">{row.error}</Notice> : null}
       <p className="text-[15px] text-ink-2">
         Junior has your text ({chars.toLocaleString("en-GB")} characters
@@ -134,11 +134,11 @@ function Result({ draft, redactions }: { draft: SampleDraft; redactions: number 
 
   return (
     <main className="mx-auto max-w-2xl space-y-10 px-5 py-12">
-      <div className="flex items-end gap-4">
-        <Mascot mood="happy" size={56} />
+      <div className="flex items-start gap-5">
+        <JuniorMark mood="happy" size={56} />
         <div>
           <p className="label">Your free drafts</p>
-          <h1 className="font-serif text-3xl leading-tight text-ink">{draft.title || "Your drafts"}</h1>
+          <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl text-ink">{draft.title || "Your drafts"}</h1>
         </div>
       </div>
       <p className="text-[15px] text-ink-2">
@@ -147,10 +147,10 @@ function Result({ draft, redactions }: { draft: SampleDraft; redactions: number 
       </p>
 
       <section aria-labelledby="linkedin-heading" className="space-y-3">
-        <h2 id="linkedin-heading" className="font-serif text-2xl text-ink">
+        <h2 id="linkedin-heading" className="font-display text-2xl text-ink">
           LinkedIn post
         </h2>
-        <Panel className="p-5">
+        <Panel className="p-6 sm:p-8">
           <p className="whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{draft.body}</p>
         </Panel>
         <CopyButton text={draft.body} label="Copy the post" />
@@ -159,10 +159,10 @@ function Result({ draft, redactions }: { draft: SampleDraft; redactions: number 
 
       {letter ? (
         <section aria-labelledby="newsletter-heading" className="space-y-3">
-          <h2 id="newsletter-heading" className="font-serif text-2xl text-ink">
+          <h2 id="newsletter-heading" className="font-display text-2xl text-ink">
             Client newsletter
           </h2>
-          <Panel className="p-5">
+          <Panel className="p-6 sm:p-8">
             <p className="label">Subject</p>
             <p className="mb-4 text-[17px] font-medium text-ink">{letter.subject}</p>
             <p className="whitespace-pre-wrap text-[16px] leading-relaxed text-ink">{letter.body}</p>
@@ -178,13 +178,13 @@ function Result({ draft, redactions }: { draft: SampleDraft; redactions: number 
 
       <Notice>These are first drafts. Check every fact against your source before you use them.</Notice>
 
-      <Panel className="flex flex-col items-start gap-4 p-6">
-        <h2 className="font-serif text-2xl text-ink">Want to edit, approve and schedule them?</h2>
-        <p className="text-[15px] text-ink-2">
+      <Panel className="on-green flex flex-col items-start gap-4 border-transparent bg-green p-7 sm:p-9">
+        <h2 className="font-display text-3xl leading-tight text-white">Want to edit, approve and schedule them?</h2>
+        <p className="text-white/80">
           With an account, Junior writes in your own voice, adds Instagram and Facebook versions, and publishes or sends only
           after you approve.
         </p>
-        <ButtonLink href="/login">Sign up with this email address</ButtonLink>
+        <ButtonLink href="/login" variant="go">Sign up with this email address</ButtonLink>
       </Panel>
     </main>
   );

@@ -65,14 +65,14 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
 
   return (
     <div className="space-y-14">
-      <PageHeader eyebrow="Settings" title={one(params.welcome) ? "Connect your accounts" : "Settings"}>
+      <PageHeader title={one(params.welcome) ? "Connect your accounts" : "Settings"}>
         {one(params.welcome)
           ? "Connect the accounts Junior should publish to. You can do this later, and you can still copy any post by hand."
           : "Your accounts, your details and the approval log."}
       </PageHeader>
 
       <section id="connections" aria-labelledby="connections-heading" className="max-w-2xl scroll-mt-8 space-y-4">
-        <h2 id="connections-heading" className="font-serif text-2xl text-ink">
+        <h2 id="connections-heading" className="font-display text-2xl text-ink">
           Accounts
         </h2>
         <ConnectionsPanel
@@ -92,7 +92,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
 
       {address && user ? (
         <section id="email" aria-labelledby="email-heading" className="max-w-2xl scroll-mt-8 space-y-4">
-          <h2 id="email-heading" className="font-serif text-2xl text-ink">
+          <h2 id="email-heading" className="font-display text-2xl text-ink">
             Email Junior
           </h2>
           <InboundPanel address={address} signInEmail={user.email ?? ""} rows={(inbound ?? []) as InboundRow[]} timezone={profile.timezone} />
@@ -100,7 +100,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
       ) : null}
 
       <section aria-labelledby="newsletter-heading" className="max-w-2xl space-y-3">
-        <h2 id="newsletter-heading" className="font-serif text-2xl text-ink">
+        <h2 id="newsletter-heading" className="font-display text-2xl text-ink">
           Newsletter
         </h2>
         <p className="text-[15px] text-ink-2">
@@ -114,7 +114,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
       </section>
 
       <section id="brand" aria-labelledby="brand-heading" className="max-w-2xl scroll-mt-8 space-y-4">
-        <h2 id="brand-heading" className="font-serif text-2xl text-ink">
+        <h2 id="brand-heading" className="font-display text-2xl text-ink">
           Carousel colours
         </h2>
         <p className="text-[15px] text-ink-2">
@@ -124,7 +124,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
       </section>
 
       <section aria-labelledby="details-heading" className="max-w-2xl space-y-4">
-        <h2 id="details-heading" className="font-serif text-2xl text-ink">
+        <h2 id="details-heading" className="font-display text-2xl text-ink">
           Your details
         </h2>
         <p className="text-[15px] text-ink-2">Junior uses these to draft in your voice. Changes apply to new briefs.</p>
@@ -133,7 +133,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
 
       <section aria-labelledby="log-heading" className="space-y-4">
         <div>
-          <h2 id="log-heading" className="font-serif text-2xl text-ink">
+          <h2 id="log-heading" className="font-display text-2xl text-ink">
             Approval log
           </h2>
           <p className="mt-1 text-[15px] text-ink-2">
@@ -161,7 +161,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                     <td className="px-4 py-2.5 text-ink">{ACTION_LABEL[entry.action]}</td>
                     <td className="px-4 py-2.5 text-ink-2">{entry.channel ? CHANNEL_LABEL[entry.channel] : ""}</td>
                     <td className="px-4 py-2.5 text-ink-2">{detailText(entry, profile.timezone)}</td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-muted" title={entry.content_hash ?? ""}>
+                    <td className="px-4 py-2.5 tabular-nums text-xs text-muted" title={entry.content_hash ?? ""}>
                       {entry.content_hash?.slice(0, 10)}
                     </td>
                   </tr>

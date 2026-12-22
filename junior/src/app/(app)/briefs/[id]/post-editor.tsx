@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { MascotMessage } from "@/components/mascot";
+import { JuniorMessage } from "@/components/junior-mark";
 import { Badge, Button, buttonClass, Notice, inputClass } from "@/components/ui";
 import { CHANNEL_LABEL, PLATFORM_LIMITS, STATUS_LABEL } from "@/lib/channels";
 import { applyFix, openChecks, runRuleChecks } from "@/lib/guardrails";
@@ -122,7 +122,7 @@ export function PostEditor({
   const copyable = approvedLike || post.status === "posted";
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_340px]">
       {/* Editor */}
       <div className="min-w-0 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
@@ -150,7 +150,7 @@ export function PostEditor({
               <label htmlFor={`${post.id}-title`} className="label">
                 Subject line
               </label>
-              <span className="font-mono text-[11px] text-muted">
+              <span className="tabular-nums text-xs text-muted">
                 {draft.title.length} / {PLATFORM_LIMITS.newsletterSubjectChars}
               </span>
             </div>
@@ -159,7 +159,7 @@ export function PostEditor({
               value={draft.title}
               disabled={!editable}
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              className={`${inputClass} font-serif text-lg`}
+              className={`${inputClass} font-display text-lg`}
             />
           </div>
         ) : null}
@@ -168,7 +168,7 @@ export function PostEditor({
           <div className="space-y-4">
             <div className="flex items-baseline justify-between">
               <h3 className="label">Carousel cards</h3>
-              <span className="font-mono text-[11px] text-muted">{draft.cards.length} cards</span>
+              <span className="tabular-nums text-xs text-muted">{draft.cards.length} cards</span>
             </div>
             <CarouselPreview cards={draft.cards} firm={firm} brand={brand} />
             <p className="text-sm text-muted">
@@ -180,7 +180,7 @@ export function PostEditor({
             </p>
             <ol className="space-y-3">
               {draft.cards.map((card, i) => (
-                <li key={i} className="rounded-[4px] border border-line bg-surface p-3">
+                <li key={i} className="rounded-2xl border border-line bg-surface p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="label">Card {i + 1}</span>
                     {editable ? (
@@ -215,7 +215,7 @@ export function PostEditor({
                     value={card.heading}
                     disabled={!editable}
                     onChange={(e) => setCard(i, { heading: e.target.value })}
-                    className={`${inputClass} mb-2 font-serif`}
+                    className={`${inputClass} mb-2 font-display`}
                   />
                   <textarea
                     aria-label={`Card ${i + 1} text`}
@@ -246,7 +246,7 @@ export function PostEditor({
             <label htmlFor={`${post.id}-body`} className="label">
               {post.channel === "instagram" ? "Caption" : post.channel === "newsletter" ? "Body" : "Post"}
             </label>
-            <span className="font-mono text-[11px] text-muted">
+            <span className="tabular-nums text-xs text-muted">
               {draft.body.length.toLocaleString("en-GB")}
               {post.channel === "linkedin" ? ` / ${PLATFORM_LIMITS.linkedinChars.toLocaleString("en-GB")}` : ""}
               {post.channel === "instagram" ? ` / ${PLATFORM_LIMITS.instagramCaptionChars.toLocaleString("en-GB")}` : ""}
@@ -258,7 +258,7 @@ export function PostEditor({
             disabled={!editable}
             onChange={(e) => setDraft({ ...draft, body: e.target.value })}
             rows={post.channel === "newsletter" ? 22 : post.channel === "instagram" ? 6 : 14}
-            className={`${inputClass} resize-y leading-relaxed`}
+            className={`${inputClass} resize-y rounded-2xl px-5 py-4 leading-relaxed`}
           />
         </div>
 
@@ -325,10 +325,10 @@ export function PostEditor({
           stored={post.rule_checks}
         />
 
-        <section className="space-y-4 rounded-[4px] border border-line-strong p-4">
+        <section className="space-y-4 rounded-2xl border border-line bg-surface p-5">
           {post.status === "to_review" ? (
             <>
-              <h3 className="font-serif text-lg text-ink">Approve</h3>
+              <h3 className="font-display text-2xl text-ink">Approve</h3>
               <p className="text-sm text-ink-2">
                 {dirty
                   ? "Save your changes first."
@@ -336,21 +336,21 @@ export function PostEditor({
                     ? `Fix or tick off ${open.length} check${open.length === 1 ? "" : "s"} first.`
                     : "Everything is checked. Approving logs your name and the time."}
               </p>
-              <Button type="button" className="w-full" disabled={dirty || open.length > 0 || busy} onClick={() => run(() => approvePost(post.id), "approved")}>
+              <Button type="button" variant="go" className="w-full" disabled={dirty || open.length > 0 || busy} onClick={() => run(() => approvePost(post.id), "approved")}>
                 Approve {CHANNEL_LABEL[post.channel]} {post.channel === "instagram" ? "carousel" : post.channel === "newsletter" ? "piece" : "post"}
               </Button>
             </>
           ) : null}
 
           {flash === "approved" && post.status === "approved" ? (
-            <MascotMessage mood="happy" title="Approved" size={44}>
+            <JuniorMessage mood="happy" title="Approved" size={44}>
               Logged with your name and the time. Pick when it should go out.
-            </MascotMessage>
+            </JuniorMessage>
           ) : null}
 
           {approvedLike ? (
             <>
-              <h3 className="font-serif text-lg text-ink">
+              <h3 className="font-display text-2xl text-ink">
                 {publishing ? `Publishing to ${channelName}` : post.status === "scheduled" ? "Scheduled" : "When should it go out?"}
               </h3>
               {post.status === "scheduled" && post.scheduled_for && !publishing ? (
@@ -373,9 +373,9 @@ export function PostEditor({
               ) : null}
 
               {publishing || (busy && confirmNow) ? (
-                <MascotMessage mood="thinking" title="Publishing" size={44}>
+                <JuniorMessage mood="thinking" title="Publishing" size={44}>
                   Sending the approved version to {channelName}.
-                </MascotMessage>
+                </JuniorMessage>
               ) : (
                 <div className="space-y-2">
                   <label htmlFor={`${post.id}-when`} className="label">
@@ -455,7 +455,7 @@ export function PostEditor({
           ) : null}
 
           {post.status === "posted" ? (
-            <MascotMessage
+            <JuniorMessage
               mood="happy"
               title={post.published_via === "junior" ? (post.channel === "newsletter" ? "Newsletter sent" : `Published to ${channelName}`) : "Posted"}
               size={44}
@@ -468,7 +468,7 @@ export function PostEditor({
               ) : (
                 "Junior keeps this version on record."
               )}
-            </MascotMessage>
+            </JuniorMessage>
           ) : null}
 
           {error ? <Notice tone="danger">{error}</Notice> : null}
@@ -540,7 +540,7 @@ function CheckList({
                     checked={ticked}
                     disabled={!inReview || busy || (!ticked && (dirty || !storedFail))}
                     onChange={(e) => onTick(c.key, e.target.checked)}
-                    className="accent-[var(--ink)]"
+                    className="accent-[var(--accent)]"
                   />
                   {ticked ? "Ticked off" : dirty || !storedFail ? "Save, then tick off" : "I have checked this"}
                 </label>
@@ -561,11 +561,11 @@ function CheckList({
     <section>
       <div className="mb-1 flex items-baseline justify-between">
         <h3 className="label">{title}</h3>
-        <span className="font-mono text-[11px] text-muted">
+        <span className="tabular-nums text-xs text-muted">
           {passed.length}/{checks.length} passed
         </span>
       </div>
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="divide-y divide-line border-t border-line">
         {failed.map(row)}
         {!collapsePassed ? passed.map(row) : null}
       </ul>

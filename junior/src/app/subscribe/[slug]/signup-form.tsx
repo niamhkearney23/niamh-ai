@@ -31,7 +31,7 @@ export function SignupForm({ slug, firm }: { slug: string; firm: string }) {
         <input id="name" name="name" autoComplete="name" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
       </Field>
       <label className="flex items-start gap-3 text-[15px] text-ink">
-        <input type="checkbox" name="consent" required className="mt-1 accent-[var(--ink)]" />
+        <input type="checkbox" name="consent" required className="mt-1 accent-[var(--accent)]" />
         <span>I would like to get legal updates by email from {firm}. I can unsubscribe at any time.</span>
       </label>
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}

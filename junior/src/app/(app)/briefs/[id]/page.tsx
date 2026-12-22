@@ -64,7 +64,7 @@ export default async function BriefPage({ params, searchParams }: PageProps<"/br
         </div>
       ) : null}
 
-      <details className="mb-8 rounded-[4px] border border-line bg-surface">
+      <details className="mb-8 rounded-2xl border border-line bg-surface">
         <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm">
           <span className="label">Source</span>
           <span className="text-ink-2">

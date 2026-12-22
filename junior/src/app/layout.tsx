@@ -1,14 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Sans, Newsreader } from "next/font/google";
+import { Geist, IBM_Plex_Mono, Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-newsreader", display: "swap" });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+
+// Only the Instagram card preview uses these three, to match the images Junior publishes.
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", preload: false });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap", preload: false });
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -19,8 +23,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F1EBDE" },
-    { media: "(prefers-color-scheme: dark)", color: "#171B28" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFBF9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C1310" },
   ],
 };
 
@@ -32,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${instrument.variable} ${plexMono.variable}`}
+      className={`${geist.variable} ${newsreader.variable} ${instrument.variable} ${plexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

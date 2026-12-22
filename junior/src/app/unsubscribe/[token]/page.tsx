@@ -18,15 +18,15 @@ export default async function UnsubscribePage({ params }: PageProps<"/unsubscrib
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-start justify-center gap-6 px-5 py-12">
       {!sub ? (
-        <h1 className="font-serif text-4xl text-ink">This link does not work</h1>
+        <h1 className="font-display text-4xl text-ink">This link does not work</h1>
       ) : sub.status === "unsubscribed" ? (
         <>
-          <h1 className="font-serif text-4xl text-ink">You are unsubscribed</h1>
+          <h1 className="font-display text-4xl text-ink">You are unsubscribed</h1>
           <p className="text-[15px] text-ink-2">You will not get any more emails from {firm}.</p>
         </>
       ) : (
         <>
-          <h1 className="font-serif text-4xl text-ink">Unsubscribe from {firm}?</h1>
+          <h1 className="font-display text-4xl text-ink">Unsubscribe from {firm}?</h1>
           <form action={unsubscribeForm} className="w-full">
             <input type="hidden" name="token" value={token} />
             <Button type="submit" className="w-full">

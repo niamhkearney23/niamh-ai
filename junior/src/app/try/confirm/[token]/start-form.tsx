@@ -10,7 +10,7 @@ export function StartForm({ token, label }: { token: string; label: string }) {
     <form action={action} className="w-full space-y-3">
       <input type="hidden" name="token" value={token} />
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button variant="go" type="submit" disabled={pending} className="w-full">
         {pending ? "Junior is writing. This takes up to a minute." : label}
       </Button>
     </form>

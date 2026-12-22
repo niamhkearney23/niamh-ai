@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MascotMessage } from "@/components/mascot";
+import { JuniorMessage } from "@/components/junior-mark";
 import { ButtonLink, buttonClass, PageHeader, Panel } from "@/components/ui";
 import { CHANNEL_LABEL, CHANNELS } from "@/lib/channels";
 import { requireProfile } from "@/lib/dal";
@@ -67,9 +67,9 @@ function totals(rows: Row[]) {
 
 function Tile({ label, value, delta, period }: { label: string; value: number; delta: number | null; period: string }) {
   return (
-    <div className="bg-bg p-5">
+    <div className="bg-surface p-5 sm:p-6">
       <p className="text-sm text-ink-2">{label}</p>
-      <p className="mt-2 font-sans text-4xl font-semibold text-ink">{compact(value)}</p>
+      <p className="mt-3 text-5xl font-medium tracking-[-0.045em] text-ink">{compact(value)}</p>
       {delta !== null ? (
         <p className={`mt-1 text-sm ${delta > 0 ? "text-accent" : delta < 0 ? "text-danger" : "text-muted"}`}>
           {delta > 0 ? `Up ${compact(delta)}` : delta < 0 ? `Down ${compact(-delta)}` : "No change"} on the {period}
@@ -108,19 +108,19 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
 
   return (
     <div className="space-y-10">
-      <PageHeader eyebrow="Results" title="How your posts are doing">
+      <PageHeader title="How your posts are doing">
         Likes and comments come from Facebook and Instagram every hour. LinkedIn keeps them to itself for most apps, so
         enter those by hand. Log enquiries as they come in.
       </PageHeader>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Range" className="flex gap-1">
+        <nav aria-label="Range" className="flex rounded-full bg-sunken p-1">
           {RANGES.map((r) => (
             <Link
               key={r.key}
               href={`/results?range=${r.key}`}
               aria-current={r.key === range.key ? "page" : undefined}
-              className={`rounded-[3px] border px-3 py-1.5 text-sm ${r.key === range.key ? "border-ink bg-ink text-on-ink" : "border-line text-ink-2 hover:border-line-strong"}`}
+              className={`rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap ${r.key === range.key ? "bg-surface text-ink shadow-[0_1px_3px_rgba(18,24,21,.16)]" : "text-muted hover:text-ink"}`}
             >
               {r.label}
             </Link>
@@ -134,17 +134,17 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
       </div>
 
       {!current.length ? (
-        <div className="flex flex-col items-start gap-6 rounded-[4px] border border-line bg-surface p-8">
-          <MascotMessage title="Nothing published in this period">
+        <div className="flex flex-col items-start gap-6 rounded-2xl border border-line bg-surface p-8">
+          <JuniorMessage title="Nothing published in this period">
             Once Junior publishes a post, or you mark one as posted, its results show here.
-          </MascotMessage>
+          </JuniorMessage>
           <ButtonLink href="/queue" variant="secondary">
             Open the queue
           </ButtonLink>
         </div>
       ) : (
         <>
-          <section aria-label="Totals" className="grid gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-label="Totals" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line xl:grid-cols-4">
             <Tile label="Posts published" value={t.posts} delta={p ? t.posts - p.posts : null} period={period} />
             <Tile label="Likes" value={t.likes} delta={p ? t.likes - p.likes : null} period={period} />
             <Tile label="Comments" value={t.comments} delta={p ? t.comments - p.comments : null} period={period} />
@@ -152,7 +152,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
           </section>
 
           <section aria-labelledby="channel-heading" className="space-y-3">
-            <h2 id="channel-heading" className="font-serif text-2xl text-ink">
+            <h2 id="channel-heading" className="font-display text-2xl text-ink">
               By channel
             </h2>
             <Panel className="overflow-x-auto">
@@ -184,7 +184,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
           </section>
 
           <section aria-labelledby="posts-heading" className="space-y-3">
-            <h2 id="posts-heading" className="font-serif text-2xl text-ink">
+            <h2 id="posts-heading" className="font-display text-2xl text-ink">
               Each post
             </h2>
             <Panel className="overflow-x-auto">
@@ -212,7 +212,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
                         <td className="px-4 py-3 whitespace-nowrap text-ink-2">{formatDate(r.posted_at, profile.timezone)}</td>
                         <td className="px-4 py-3">
                           <span className="label text-accent">{CHANNEL_LABEL[r.channel]}</span>
-                          <Link href={`/briefs/${r.brief_id}?channel=${r.channel}`} className="mt-0.5 block font-serif text-[16px] text-ink hover:underline">
+                          <Link href={`/briefs/${r.brief_id}?channel=${r.channel}`} className="mt-0.5 block font-display text-[16px] text-ink hover:underline">
                             {title}
                           </Link>
                           {r.channel === "newsletter" && res?.recipients !== null && res?.recipients !== undefined ? (

@@ -47,7 +47,7 @@ export function RowActions({
       </div>
 
       {open === "enquiry" ? (
-        <form action={logAction} className="space-y-2 rounded-[3px] border border-line bg-bg p-3 text-left">
+        <form action={logAction} className="space-y-2 rounded-lg border border-line bg-bg p-3 text-left">
           <input type="hidden" name="post_id" value={postId} />
           <label className="label block" htmlFor={`enq-date-${postId}`}>
             Date it came in
@@ -73,7 +73,7 @@ export function RowActions({
       ) : null}
 
       {open === "numbers" ? (
-        <form action={numbersAction} className="space-y-2 rounded-[3px] border border-line bg-bg p-3 text-left">
+        <form action={numbersAction} className="space-y-2 rounded-lg border border-line bg-bg p-3 text-left">
           <input type="hidden" name="post_id" value={postId} />
           <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1">

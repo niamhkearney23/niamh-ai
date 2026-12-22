@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mascot } from "@/components/mascot";
+import { JuniorMark } from "@/components/junior-mark";
 import { Button } from "@/components/ui";
 import { confirmLink } from "./actions";
 
@@ -13,8 +13,8 @@ export default async function ConfirmPage({ searchParams }: PageProps<"/auth/con
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-start justify-center gap-6 px-5 py-12">
-      <Mascot mood="happy" size={56} />
-      <h1 className="font-serif text-4xl text-ink">Welcome back</h1>
+      <JuniorMark mood="happy" size={56} />
+      <h1 className="font-display text-4xl text-ink">Welcome back</h1>
       <p className="text-[15px] text-ink-2">Press the button to finish signing in to Junior.</p>
       <form action={confirmLink} className="w-full">
         <input type="hidden" name="token_hash" value={typeof token_hash === "string" ? token_hash : ""} />

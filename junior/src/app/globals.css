@@ -1,62 +1,71 @@
 @import "tailwindcss";
 
-/* Lawgistics brand. No gradients; borders instead of shadows. */
+/* Junior's brand, shared with the home page: racing green, lime, warm white, Geist.
+   Lime means "go": it marks where you are, and the one button that hands work over or approves it. */
 :root {
-  --navy: #171b28;
-  --cream: #f1ebde;
-  --periwinkle: #a8c0ea;
-  --steel: #46648f;
+  --lime: #baf568;
+  --green: #103d30;
 
-  --bg: var(--cream);
-  --surface: #f7f3ea;
-  --sunken: #e9e2d3;
-  --ink: var(--navy);
-  --ink-2: #353b4c;
-  --muted: #5c6272;
-  --line: #d6cdbb;
-  --line-strong: var(--navy);
-  --accent: var(--steel);
-  --accent-soft: #dde5f3;
-  --on-ink: var(--cream);
-  --danger: #9e3a2b;
-  --danger-soft: #f2dcd5;
-  --cheek: var(--periwinkle);
+  --bg: #fafbf9;
+  --surface: #ffffff;
+  --sunken: #eef2ee;
+  --ink: #121815;
+  --ink-2: #3a443e;
+  --muted: #5b665f;
+  --line: #e1e7e2;
+  --line-strong: #a9b3ac;
+  --accent: #103d30;
+  --accent-soft: #eaf8d6;
+  --primary: #103d30;
+  --primary-hover: #0b2d23;
+  --on-primary: #ffffff;
+  --on-ink: #ffffff;
+  --danger: #a5391f;
+  --danger-soft: #fbeae5;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: var(--navy);
-    --surface: #1d2232;
-    --sunken: #131621;
-    --ink: var(--cream);
-    --ink-2: #d9d3c6;
-    --muted: #a3a9b8;
-    --line: #313849;
-    --line-strong: #8f9ab0;
-    --accent: var(--periwinkle);
-    --accent-soft: #26304a;
-    --on-ink: var(--navy);
-    --danger: #f0a493;
-    --danger-soft: #3a2427;
+    --bg: #0c1310;
+    --surface: #141d19;
+    --sunken: #1c2722;
+    --ink: #f3f6f3;
+    --ink-2: #ccd5cf;
+    --muted: #98a69e;
+    --line: #27342d;
+    --line-strong: #56675e;
+    --green: #0a2a20;
+    --accent: var(--lime);
+    --accent-soft: #1b3a2d;
+    --primary: #f3f6f3;
+    --primary-hover: #ffffff;
+    --on-primary: #121815;
+    --on-ink: #121815;
+    --danger: #f4a08f;
+    --danger-soft: #3a211d;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: var(--navy);
-  --surface: #1d2232;
-  --sunken: #131621;
-  --ink: var(--cream);
-  --ink-2: #d9d3c6;
-  --muted: #a3a9b8;
-  --line: #313849;
-  --line-strong: #8f9ab0;
-  --accent: var(--periwinkle);
-  --accent-soft: #26304a;
-  --on-ink: var(--navy);
-  --danger: #f0a493;
-  --danger-soft: #3a2427;
+  --bg: #0c1310;
+  --surface: #141d19;
+  --sunken: #1c2722;
+  --ink: #f3f6f3;
+  --ink-2: #ccd5cf;
+  --muted: #98a69e;
+  --line: #27342d;
+  --line-strong: #56675e;
+  --green: #0a2a20;
+  --accent: var(--lime);
+  --accent-soft: #1b3a2d;
+  --primary: #f3f6f3;
+  --primary-hover: #ffffff;
+  --on-primary: #121815;
+  --on-ink: #121815;
+  --danger: #f4a08f;
+  --danger-soft: #3a211d;
   color-scheme: dark;
 }
 
@@ -69,19 +78,25 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-green: var(--green);
+  --color-lime: var(--lime);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
   --color-on-ink: var(--on-ink);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --color-navy: var(--navy);
-  --color-cream: var(--cream);
-  --color-periwinkle: var(--periwinkle);
-  --color-steel: var(--steel);
 
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+}
+
+/* Headings: Geist, medium and tightly set. */
+@utility font-display {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -99,8 +114,8 @@ body {
 }
 
 ::selection {
-  background: var(--periwinkle);
-  color: var(--navy);
+  background: var(--lime);
+  color: #121815;
 }
 
 :focus-visible {
@@ -108,49 +123,49 @@ body {
   outline-offset: 2px;
 }
 
-/* Labels in IBM Plex Mono. In the components layer so colour utilities win. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-offset: -1px;
+}
+.on-green :focus-visible {
+  outline-color: var(--lime);
+}
+
 @layer components {
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 500;
     color: var(--muted);
+  }
+  .wordmark {
+    padding-bottom: 4px;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    background: linear-gradient(var(--lime), var(--lime)) 0 100% / 100% 3px no-repeat;
   }
 }
 
-/* Junior's moods */
-@keyframes junior-bob {
+/* Junior's mark while it is working */
+@keyframes junior-bar {
   0%,
   100% {
-    transform: translateY(0);
+    transform: scaleY(0.45);
   }
   50% {
-    transform: translateY(-4px);
+    transform: scaleY(1.15);
   }
 }
-@keyframes junior-blink {
-  0%,
-  94%,
-  100% {
-    transform: scaleY(1);
-  }
-  97% {
-    transform: scaleY(0.1);
-  }
-}
-.junior-thinking {
-  animation: junior-bob 2.4s ease-in-out infinite;
-}
-.junior-eye {
+.junior-bar {
   transform-box: fill-box;
   transform-origin: center;
-  animation: junior-blink 6s infinite;
+  animation: junior-bar 1.1s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .junior-thinking,
-  .junior-eye {
+  .junior-bar {
     animation: none;
   }
 }

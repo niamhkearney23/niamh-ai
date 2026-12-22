@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Wordmark } from "@/components/wordmark";
 
 export const metadata: Metadata = { title: "Privacy notice" };
 
@@ -9,13 +9,11 @@ export const metadata: Metadata = { title: "Privacy notice" };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-14">
-      <Link href="/" className="label hover:text-ink">
-        Junior by Lawgistics
-      </Link>
-      <h1 className="mt-6 font-serif text-4xl text-ink">Privacy notice</h1>
+      <Wordmark />
+      <h1 className="mt-14 font-display text-5xl text-ink">Privacy notice</h1>
       <p className="mt-2 text-sm text-muted">Last updated [date]. Draft for review.</p>
 
-      <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-ink-2 [&_h2]:mb-2 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
+      <div className="mt-10 space-y-8 text-base leading-relaxed text-ink-2 [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
         <section>
           <h2>Who we are</h2>
           <p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MascotMessage } from "@/components/mascot";
+import { JuniorMessage } from "@/components/junior-mark";
 import { ButtonLink, PageHeader } from "@/components/ui";
 import { CHANNEL_LABEL } from "@/lib/channels";
 import { requireProfile } from "@/lib/dal";
@@ -30,7 +30,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
 
   return (
     <div>
-      <PageHeader eyebrow="Calendar" title={`Week of ${formatDate(days[0].start, tz)}`}>
+      <PageHeader title={`Week of ${formatDate(days[0].start, tz)}`}>
         Scheduled and posted items, in {tz === "Asia/Singapore" ? "Singapore" : "Kuala Lumpur"} time.
       </PageHeader>
 
@@ -48,12 +48,12 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         </ButtonLink>
       </nav>
 
-      <div className="grid gap-px overflow-hidden rounded-[4px] border border-line bg-line md:grid-cols-7">
+      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line xl:grid-cols-7">
         {days.map((day) => {
           const list = byDay.get(day.key) ?? [];
           const today = day.key === todayKey;
           return (
-            <section key={day.key} className="min-h-32 bg-bg p-2.5 md:min-h-72" aria-label={day.label}>
+            <section key={day.key} className={`min-h-24 p-3 xl:min-h-96 ${today ? "bg-accent-soft" : "bg-surface"}`} aria-label={day.label}>
               <h2 className={`mb-2 flex items-baseline justify-between ${today ? "text-ink" : "text-muted"}`}>
                 <span className={`label ${today ? "text-ink" : ""}`}>
                   {day.label}
@@ -65,16 +65,16 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
                   <li key={item.id}>
                     <Link
                       href={`/briefs/${item.brief_id}?channel=${item.channel}`}
-                      className={`block rounded-[3px] border px-2 py-1.5 hover:border-line-strong ${
-                        item.status === "posted" ? "border-line bg-sunken" : "border-accent bg-accent-soft"
+                      className={`block rounded-xl border px-3 py-2.5 xl:px-2.5 hover:border-line-strong ${
+                        item.status === "posted" ? "border-line bg-sunken" : "border-accent/30 bg-surface"
                       }`}
                     >
                       <span className="flex flex-wrap items-baseline justify-between gap-x-2">
-                        <span className="font-mono text-[10.5px] whitespace-nowrap text-ink">{formatTime(when(item), tz)}</span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent">{CHANNEL_LABEL[item.channel]}</span>
+                        <span className="tabular-nums text-xs whitespace-nowrap text-ink">{formatTime(when(item), tz)}</span>
+                        <span className="tabular-nums text-xs text-accent">{CHANNEL_LABEL[item.channel]}</span>
                       </span>
-                      <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-ink">{item.brief_title}</span>
-                      <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                      <span className="mt-0.5 line-clamp-3 block text-sm font-medium leading-snug text-ink">{item.brief_title}</span>
+                      <span className="mt-0.5 block tabular-nums text-xs text-muted">
                         {item.status === "posted" ? "Posted" : "Scheduled"}
                       </span>
                     </Link>
@@ -88,9 +88,9 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
 
       {!items.length ? (
         <div className="mt-8">
-          <MascotMessage title="A quiet week">
+          <JuniorMessage title="A quiet week">
             Approve a draft and pick a time to see it here. <Link href="/queue" className="text-accent underline underline-offset-4">Open the queue</Link>.
-          </MascotMessage>
+          </JuniorMessage>
         </div>
       ) : null}
     </div>

@@ -18,7 +18,7 @@ export default async function FacebookPagePicker() {
         You manage more than one Page. Junior posts to one. If it has an Instagram professional account linked, Junior
         connects that too.
       </PageHeader>
-      <ul className="divide-y divide-line rounded-[4px] border border-line bg-surface">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
         {pending.pages.map((page) => (
           <li key={page.id} className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5">
             <div>

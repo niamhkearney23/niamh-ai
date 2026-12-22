@@ -21,7 +21,7 @@ export function LoginForm({ next, linkError }: { next: string; linkError?: boole
     return (
       <div className="space-y-6">
         <div className="space-y-2">
-          <p className="font-serif text-2xl text-ink">Check your email</p>
+          <p className="font-display text-2xl text-ink">Check your email</p>
           <p className="text-[15px] text-ink-2">
             Junior sent a sign-in link and a code to <span className="font-medium text-ink">{emailState.email}</span>.
             Open the link on this device, or type the code here.
@@ -37,7 +37,7 @@ export function LoginForm({ next, linkError }: { next: string; linkError?: boole
               inputMode="numeric"
               autoComplete="one-time-code"
               required
-              className={`${inputClass} font-mono text-lg tracking-[0.3em]`}
+              className={`${inputClass} tabular-nums text-lg tracking-[0.3em]`}
               placeholder="123456"
             />
           </Field>

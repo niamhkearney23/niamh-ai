@@ -1,16 +1,17 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "go" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md";
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-[3px] border font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap";
-  const sizes: Record<Size, string> = { sm: "h-8 px-3 text-sm", md: "h-10 px-4 text-[15px]" };
+    "inline-flex items-center justify-center gap-2 rounded-full border font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken disabled:text-muted";
+  const sizes: Record<Size, string> = { sm: "h-9 px-4 text-sm", md: "h-11 px-6 text-[15px]" };
   const variants: Record<Variant, string> = {
-    primary: "border-ink bg-ink text-on-ink hover:bg-ink-2 hover:border-ink-2",
-    secondary: "border-line-strong bg-transparent text-ink hover:bg-sunken",
+    primary: "border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover",
+    go: "border-lime bg-lime text-[#121815] hover:border-[#a9ea4f] hover:bg-[#a9ea4f]",
+    secondary: "border-line-strong bg-surface text-ink hover:bg-sunken",
     ghost: "border-transparent bg-transparent text-ink hover:bg-sunken",
     danger: "border-danger bg-transparent text-danger hover:bg-danger-soft",
   };
@@ -36,7 +37,7 @@ export function ButtonLink({
 }
 
 export const inputClass =
-  "w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-[15px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none disabled:opacity-60";
+  "w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-base text-ink placeholder:text-muted focus:border-accent disabled:opacity-60";
 
 export function Field({
   label,
@@ -69,18 +70,18 @@ export function Field({
 }
 
 export function Panel({ className = "", ...props }: ComponentProps<"section">) {
-  return <section className={`rounded-[4px] border border-line bg-surface ${className}`} {...props} />;
+  return <section className={`rounded-2xl border border-line bg-surface ${className}`} {...props} />;
 }
 
 export function Badge({ tone = "plain", children }: { tone?: "plain" | "accent" | "danger" | "ink"; children: ReactNode }) {
   const tones = {
     plain: "border-line text-muted",
-    accent: "border-accent text-accent",
-    danger: "border-danger text-danger",
+    accent: "border-transparent bg-accent-soft text-accent",
+    danger: "border-transparent bg-danger-soft text-danger",
     ink: "border-ink bg-ink text-on-ink",
   };
   return (
-    <span className={`inline-flex items-center rounded-[3px] border px-1.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] ${tones[tone]}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${tones[tone]}`}>
       {children}
     </span>
   );
@@ -88,10 +89,10 @@ export function Badge({ tone = "plain", children }: { tone?: "plain" | "accent" 
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
-    <header className="mb-8 border-b border-line pb-6">
+    <header className="mb-9">
       {eyebrow ? <p className="label mb-2">{eyebrow}</p> : null}
-      <h1 className="font-serif text-[2rem] leading-tight font-medium text-ink sm:text-[2.5rem]">{title}</h1>
-      {children ? <div className="mt-3 max-w-2xl text-[15px] text-ink-2">{children}</div> : null}
+      <h1 className="font-display text-[2.125rem] leading-[1.05] text-balance text-ink sm:text-[3rem] sm:tracking-[-0.045em]">{title}</h1>
+      {children ? <div className="mt-4 max-w-2xl text-base text-pretty text-ink-2">{children}</div> : null}
     </header>
   );
 }
@@ -99,8 +100,8 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; tit
 export function Notice({ tone = "plain", children }: { tone?: "plain" | "danger" | "accent"; children: ReactNode }) {
   const tones = {
     plain: "border-line bg-surface text-ink-2",
-    danger: "border-danger bg-danger-soft text-ink",
-    accent: "border-accent bg-accent-soft text-ink",
+    danger: "border-danger/40 bg-danger-soft text-ink",
+    accent: "border-transparent bg-accent-soft text-ink",
   };
-  return <div className={`rounded-[4px] border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
+  return <div className={`rounded-2xl border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
 }

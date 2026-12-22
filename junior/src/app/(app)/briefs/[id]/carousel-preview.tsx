@@ -15,18 +15,18 @@ export function CarouselPreview({ cards, firm, brand }: { cards: Card[]; firm: s
         return (
           <figure
             key={i}
-            className="relative flex aspect-[4/5] w-44 shrink-0 snap-start flex-col justify-between rounded-[3px] border border-line p-4"
+            className="relative flex font-[family-name:var(--font-instrument)] aspect-[4/5] w-44 shrink-0 snap-start flex-col justify-between rounded-[3px] border border-line p-4"
             style={{ backgroundColor: first ? c.cover : c.card, color: first ? c.coverInk : c.cardInk }}
           >
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: first ? c.coverLabel : c.cardLabel }}>
+            <span className="font-[family-name:var(--font-plex-mono)] text-[9px] uppercase tracking-[0.12em]" style={{ color: first ? c.coverLabel : c.cardLabel }}>
               {String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}
             </span>
             <div>
-              <p className={`font-serif leading-[1.1] ${first ? "text-[22px]" : "text-[17px]"}`}>{card.heading || "Heading"}</p>
+              <p className={`font-[family-name:var(--font-newsreader)] leading-[1.1] ${first ? "text-[22px]" : "text-[17px]"}`}>{card.heading || "Heading"}</p>
               {card.body ? <p className="mt-2 text-[10.5px] leading-snug opacity-85">{card.body}</p> : null}
             </div>
             <figcaption
-              className="flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.1em]"
+              className="flex items-center justify-between font-[family-name:var(--font-plex-mono)] text-[8.5px] uppercase tracking-[0.1em]"
               style={{ color: first ? c.coverLabel : c.cardLabel, opacity: first ? 0.75 : 1 }}
             >
               <span className="truncate">{firm}</span>

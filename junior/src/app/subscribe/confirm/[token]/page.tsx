@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mascot } from "@/components/mascot";
+import { JuniorMark } from "@/components/junior-mark";
 import { Button } from "@/components/ui";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { confirmSubscription } from "../../actions";
@@ -16,15 +16,15 @@ export default async function ConfirmSubscriptionPage({ params }: PageProps<"/su
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-start justify-center gap-6 px-5 py-12">
-      <Mascot mood={sub?.status === "subscribed" ? "happy" : "idle"} size={56} />
+      <JuniorMark mood={sub?.status === "subscribed" ? "happy" : "idle"} size={56} />
       {sub?.status === "subscribed" ? (
         <>
-          <h1 className="font-serif text-4xl text-ink">You are subscribed</h1>
+          <h1 className="font-display text-4xl text-ink">You are subscribed</h1>
           <p className="text-[15px] text-ink-2">Thank you. Every email has an unsubscribe link if you change your mind.</p>
         </>
       ) : sub?.status === "pending" ? (
         <>
-          <h1 className="font-serif text-4xl text-ink">One more step</h1>
+          <h1 className="font-display text-4xl text-ink">One more step</h1>
           <form action={confirmSubscription} className="w-full">
             <input type="hidden" name="token" value={token} />
             <Button type="submit" className="w-full">
@@ -34,7 +34,7 @@ export default async function ConfirmSubscriptionPage({ params }: PageProps<"/su
         </>
       ) : (
         <>
-          <h1 className="font-serif text-4xl text-ink">This link has expired</h1>
+          <h1 className="font-display text-4xl text-ink">This link has expired</h1>
           <p className="text-[15px] text-ink-2">Sign up again from the firm&apos;s page to get a new one.</p>
         </>
       )}

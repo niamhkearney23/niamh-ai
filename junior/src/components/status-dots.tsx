@@ -3,8 +3,8 @@ import type { Channel, PostStatus } from "@/lib/types";
 
 const DOT: Record<PostStatus, string> = {
   to_review: "border-line-strong bg-transparent",
-  approved: "border-accent bg-accent-soft",
-  scheduled: "border-accent bg-accent",
+  approved: "border-green bg-lime",
+  scheduled: "border-green bg-green dark:border-line-strong dark:bg-line-strong",
   posted: "border-ink bg-ink",
 };
 

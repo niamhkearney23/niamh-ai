@@ -35,7 +35,7 @@ export default async function NewsletterSettingsPage() {
 
   return (
     <div className="space-y-14">
-      <PageHeader eyebrow="Settings" title="Newsletter">
+      <PageHeader title="Newsletter">
         Junior emails approved newsletter pieces to your subscribers through Resend. Everyone gets an unsubscribe link, and
         Junior keeps a record of how each person agreed.{" "}
         <Link href="/settings" className="text-accent underline underline-offset-4">
@@ -44,7 +44,7 @@ export default async function NewsletterSettingsPage() {
       </PageHeader>
 
       <section className="max-w-2xl space-y-4" aria-labelledby="setup-heading">
-        <h2 id="setup-heading" className="font-serif text-2xl text-ink">
+        <h2 id="setup-heading" className="font-display text-2xl text-ink">
           Sending
         </h2>
         <NewsletterSettingsForm
@@ -60,7 +60,7 @@ export default async function NewsletterSettingsPage() {
 
       {signupUrl && profile.newsletter_enabled ? (
         <section className="max-w-2xl space-y-3" aria-labelledby="signup-heading">
-          <h2 id="signup-heading" className="font-serif text-2xl text-ink">
+          <h2 id="signup-heading" className="font-display text-2xl text-ink">
             Sign-up page
           </h2>
           <p className="text-[15px] text-ink-2">
@@ -68,14 +68,14 @@ export default async function NewsletterSettingsPage() {
             anything.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <code className="rounded-[3px] border border-line bg-surface px-3 py-2 font-mono text-sm text-ink">{signupUrl}</code>
+            <code className="rounded-lg border border-line bg-surface px-3 py-2 tabular-nums text-sm text-ink">{signupUrl}</code>
             <CopyButton text={signupUrl} label="Copy link" />
           </div>
         </section>
       ) : null}
 
       <section className="max-w-2xl space-y-4" aria-labelledby="add-heading">
-        <h2 id="add-heading" className="font-serif text-2xl text-ink">
+        <h2 id="add-heading" className="font-display text-2xl text-ink">
           Add subscribers
         </h2>
         <p className="text-[15px] text-ink-2">
@@ -87,10 +87,10 @@ export default async function NewsletterSettingsPage() {
 
       <section className="space-y-4" aria-labelledby="list-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="list-heading" className="font-serif text-2xl text-ink">
+          <h2 id="list-heading" className="font-display text-2xl text-ink">
             Subscribers
           </h2>
-          <span className="font-mono text-[12px] text-muted">
+          <span className="tabular-nums text-[12px] text-muted">
             {active} subscribed · {list.length} in total
           </span>
         </div>

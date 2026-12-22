@@ -39,7 +39,7 @@ export function BrandForm({ initial, firm }: { initial: Brand; firm: string }) {
                 aria-label={`${label} colour picker`}
                 value={isHex(brand[key]) ? brand[key] : "#000000"}
                 onChange={(e) => set(key, e.target.value.toUpperCase())}
-                className="h-10 w-12 shrink-0 cursor-pointer rounded-[3px] border border-line bg-surface p-1"
+                className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-line bg-surface p-1"
               />
               <input
                 id={`brand-${key}`}
@@ -47,7 +47,7 @@ export function BrandForm({ initial, firm }: { initial: Brand; firm: string }) {
                 value={brand[key]}
                 maxLength={7}
                 onChange={(e) => set(key, e.target.value.toUpperCase())}
-                className={`${inputClass} font-mono uppercase`}
+                className={`${inputClass} tabular-nums uppercase`}
               />
             </div>
             <p className="text-xs text-muted">{hint}</p>

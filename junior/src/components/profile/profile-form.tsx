@@ -73,8 +73,8 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
           {STEPS.map((label, i) => (
             <li key={label} className="flex items-center gap-2">
               <span
-                className={`inline-flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[11px] ${
-                  i === visibleStep ? "border-ink bg-ink text-on-ink" : i < visibleStep ? "border-accent text-accent" : "border-line text-muted"
+                className={`inline-flex h-6 w-6 items-center justify-center rounded-full border tabular-nums text-xs ${
+                  i === visibleStep ? "border-primary bg-primary text-on-primary" : i < visibleStep ? "border-accent text-accent" : "border-line text-muted"
                 }`}
                 aria-current={i === visibleStep ? "step" : undefined}
               >
@@ -88,7 +88,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
 
       {show(0) ? (
         <fieldset className="space-y-5">
-          <legend className="mb-4 font-serif text-2xl text-ink">About you</legend>
+          <legend className="mb-4 font-display text-2xl text-ink">About you</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Your name" htmlFor="full_name_input" error={fe.full_name}>
               <input
@@ -116,8 +116,8 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
               {(Object.keys(JURISDICTION_LABEL) as Jurisdiction[]).map((j) => (
                 <label
                   key={j}
-                  className={`flex cursor-pointer items-center gap-3 rounded-[3px] border px-3 py-2.5 text-[15px] ${
-                    jurisdiction === j ? "border-ink bg-accent-soft text-ink" : "border-line bg-surface text-ink-2 hover:border-line-strong"
+                  className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-[15px] ${
+                    jurisdiction === j ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface text-ink-2 hover:border-line-strong"
                   }`}
                 >
                   <input
@@ -126,7 +126,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
                     value={j}
                     checked={jurisdiction === j}
                     onChange={() => setJurisdiction(j)}
-                    className="accent-[var(--ink)]"
+                    className="accent-[var(--accent)]"
                   />
                   {JURISDICTION_LABEL[j]}
                 </label>
@@ -138,7 +138,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
 
       {show(1) ? (
         <fieldset className="space-y-5">
-          <legend className="mb-4 font-serif text-2xl text-ink">Practice areas</legend>
+          <legend className="mb-4 font-display text-2xl text-ink">Practice areas</legend>
           <p className="text-[15px] text-ink-2">Junior uses these to pick the right tone and hashtags.</p>
           <div className="flex flex-wrap gap-2">
             {PRACTICE_AREAS.map((area) => {
@@ -149,8 +149,8 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggleArea(area)}
-                  className={`rounded-[3px] border px-3 py-1.5 text-sm ${
-                    on ? "border-ink bg-ink text-on-ink" : "border-line bg-surface text-ink-2 hover:border-line-strong"
+                  className={`rounded-full border px-4 py-2 text-sm ${
+                    on ? "border-primary bg-primary text-on-primary" : "border-line-strong bg-surface text-ink-2 hover:border-line-strong"
                   }`}
                 >
                   {area}
@@ -172,7 +172,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
 
       {show(2) ? (
         <fieldset className="space-y-5">
-          <legend className="mb-4 font-serif text-2xl text-ink">Your voice</legend>
+          <legend className="mb-4 font-display text-2xl text-ink">Your voice</legend>
           <p className="text-[15px] text-ink-2">
             Paste two or three things you have posted before. Junior copies your rhythm, not your words. No posts yet? An
             article or a client update works too, with names taken out.
@@ -183,7 +183,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
               key={i}
               label={`Sample ${i + 1}${i === 2 ? " (optional)" : ""}`}
               htmlFor={`sample_${i}`}
-              aside={<span className="font-mono text-[11px] text-muted">{s.length} / 5000</span>}
+              aside={<span className="tabular-nums text-xs text-muted">{s.length} / 5000</span>}
               error={sampleWarnings[i].length ? `This looks like it names someone: ${sampleWarnings[i].slice(0, 3).join(", ")}. Take it out before saving.` : null}
             >
               <textarea
@@ -201,12 +201,12 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "onboar
 
       {stepped && show(3) ? (
         <fieldset className="space-y-5">
-          <legend className="mb-4 font-serif text-2xl text-ink">Accounts</legend>
+          <legend className="mb-4 font-display text-2xl text-ink">Accounts</legend>
           <p className="text-[15px] text-ink-2">
             Next, connect the accounts Junior should publish to. Junior only ever publishes what you approve, at the time
             you pick. You can skip this and copy posts by hand.
           </p>
-          <ul className="divide-y divide-line rounded-[4px] border border-line bg-surface">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
             {[
               ["Facebook Page", "Page posts"],
               ["Instagram", "Professional account linked to your Facebook Page"],

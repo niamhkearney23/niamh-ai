@@ -118,11 +118,11 @@ export function ConnectionsPanel({
           {ERRORS[error] ?? ERRORS.failed}
         </Notice>
       ) : null}
-      <ul className="divide-y divide-line rounded-[4px] border border-line bg-surface">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
         {rows.map((r) => (
           <li key={r.provider} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5">
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-2 text-[15px] font-medium text-ink">
+              <p className="flex flex-wrap items-center gap-x-2 text-[15px] font-medium text-ink">
                 {r.name}
                 <span
                   className={`label ${r.state === "connected" ? "text-accent" : r.state === "expired" ? "text-danger" : ""}`}

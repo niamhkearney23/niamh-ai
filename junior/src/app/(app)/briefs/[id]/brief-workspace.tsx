@@ -54,14 +54,14 @@ export function BriefWorkspace({
               aria-selected={selected}
               aria-controls={`panel-${channel}`}
               onClick={() => select(channel)}
-              className={`rounded-[4px] border px-3 py-2.5 text-left ${selected ? "border-ink bg-surface" : "border-line hover:border-line-strong"}`}
+              className={`rounded-2xl border px-4 py-3.5 text-left ${selected ? "border-accent bg-surface ring-1 ring-accent" : "border-line bg-surface hover:border-line-strong"}`}
             >
-              <span className="block font-serif text-lg leading-tight text-ink">{CHANNEL_LABEL[channel]}</span>
-              <span className="mt-0.5 block text-[12px] text-muted">{CHANNEL_DESCRIPTION[channel]}</span>
-              <span className="mt-2 flex items-center gap-2">
+              <span className="block font-display text-lg leading-tight text-ink">{CHANNEL_LABEL[channel]}</span>
+              <span className="mt-0.5 block text-sm text-muted">{CHANNEL_DESCRIPTION[channel]}</span>
+              <span className="mt-2 flex flex-wrap items-center gap-x-2">
                 <span className={`label ${post.status === "to_review" ? "" : "text-accent"}`}>{STATUS_LABEL[post.status]}</span>
                 {post.status === "to_review" && pending > 0 ? (
-                  <span className="font-mono text-[11px] text-danger">{pending} to check</span>
+                  <span className="tabular-nums text-xs text-danger">{pending} to check</span>
                 ) : null}
               </span>
             </button>

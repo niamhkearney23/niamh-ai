@@ -26,7 +26,7 @@ export function InboundPanel({ address, signInEmail, rows, timezone }: { address
     <div className="space-y-4">
       <Panel className="space-y-3 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-[15px] text-ink">{address}</p>
+          <p className="tabular-nums text-[15px] text-ink">{address}</p>
           <CopyButton text={address} label="Copy address" />
         </div>
         <p className="text-[15px] text-ink-2">

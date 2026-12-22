@@ -43,7 +43,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={cycle}
-      className="inline-flex h-8 items-center gap-2 rounded-[3px] border border-line px-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted hover:border-line-strong hover:text-ink"
+      className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-white/75 capitalize hover:bg-white/10 hover:text-white"
       aria-label={`Theme: ${pref}. Change theme`}
     >
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
