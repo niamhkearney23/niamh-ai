@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/wordmark";
+import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Privacy notice" };
 
@@ -11,13 +12,13 @@ export default function PrivacyPage() {
     <main className="mx-auto max-w-2xl px-5 py-14">
       <Wordmark />
       <h1 className="mt-14 font-display text-5xl text-ink">Privacy notice</h1>
-      <p className="mt-2 text-sm text-muted">Last updated [date]. Draft for review.</p>
+      <p className="mt-2 text-sm text-muted">Last updated {LEGAL.updated}. Draft for review.</p>
 
       <div className="mt-10 space-y-8 text-base leading-relaxed text-ink-2 [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
         <section>
           <h2>Who we are</h2>
           <p>
-            Junior is run by [Lawgistics legal entity name] (&ldquo;Lawgistics&rdquo;). This notice explains how we handle personal data
+            Junior is run by {LEGAL.company} (&ldquo;Lawgistics&rdquo;). This notice explains how we handle personal data
             under Malaysia&apos;s Personal Data Protection Act 2010 and Singapore&apos;s Personal Data Protection Act 2012.
           </p>
         </section>
@@ -66,11 +67,11 @@ export default function PrivacyPage() {
           <h2>Free samples</h2>
           <p>
             If you try Junior without an account, we use your email address to send you a link, and the text you paste to write
-            one draft. Before anything is stored or sent to Claude, Junior removes identity numbers, phone numbers, email
-            addresses and likely names from that text. We delete the text as soon as the draft is written, and keep the draft
+            your two drafts, a LinkedIn post and a client newsletter. Before anything is stored or sent to Claude, Junior removes identity numbers, phone numbers, email
+            addresses and likely names from that text. We delete the text as soon as the drafts are written, and keep the drafts
             for 30 days. We keep your email address for 90 days to make sure each person gets one free sample, and for longer
-            only if you tick the box to hear from us about Junior, which you can withdraw at any time. A sample draft is
-            emailed to you, so it also passes through our email provider.
+            only if you tick the box to hear from us about Junior, which you can withdraw at any time. The drafts are
+            emailed to you, so they also pass through our email provider.
           </p>
         </section>
         <section>
