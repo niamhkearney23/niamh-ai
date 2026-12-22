@@ -98,8 +98,8 @@ export default function PrivacyPage() {
         <section>
           <h2>Your rights</h2>
           <p>
-            You can ask to see or correct the personal data we hold about you, or withdraw consent, by writing to [privacy
-            contact email]. Our data protection officer is [name and contact].
+            You can ask to see or correct the personal data we hold about you, or withdraw consent, by writing to{" "}
+            {LEGAL.email}. Our data protection officer is [name and contact].
           </p>
         </section>
       </div>

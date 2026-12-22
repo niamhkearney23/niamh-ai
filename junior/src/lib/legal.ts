@@ -5,6 +5,6 @@ export const LEGAL = {
   company: "Legal Champions",
   registration: "[company registration number]",
   address: "[registered address]",
-  email: "[contact email]",
+  email: "support@lawgistics.my",
   updated: "[date]",
 };
