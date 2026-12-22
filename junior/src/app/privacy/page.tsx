@@ -92,14 +92,15 @@ export default function PrivacyPage() {
           <h2>How long we keep it</h2>
           <p>
             We keep your account data while your account is open. You can delete briefs at any time. When you close your
-            account, we delete your data within [period], except where the law requires us to keep it.
+            account, we delete your data within 30 days, except where the law requires us to keep it.
           </p>
         </section>
         <section>
           <h2>Your rights</h2>
           <p>
             You can ask to see or correct the personal data we hold about you, or withdraw consent, by writing to{" "}
-            {LEGAL.email}. Our data protection officer is [name and contact].
+            {LEGAL.email}. Our team handles data
+            protection questions at the same address.
           </p>
         </section>
       </div>
